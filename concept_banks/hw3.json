@@ -1,0 +1,92 @@
+{
+  "homework_id": "hw3",
+  "questions": {
+    "1": [
+      {
+        "concept_question": "Why is it important to scale the weight matrix W so that the expected squared RMS norm of the output features y = Wx is 1, regardless of input or output dimensions?",
+        "hint": "Consider how the magnitude of activations affects signal propagation and training stability in deep networks.",
+        "ideal_answer": "Scaling W to keep the expected squared RMS norm of y equal to 1 ensures that the output features have consistent magnitude regardless of layer width. This prevents activations from vanishing or exploding as the network width changes, which is crucial for stable training and effective gradient flow."
+      },
+      {
+        "concept_question": "In the update rule W_{t+1} ← W_t + η sign(x_i g_i^T), why does the expected RMS norm squared of the change in features depend only on the input dimension d1 and not on the output dimension d2?",
+        "hint": "Think about how the sign operation and outer product structure of the gradient influence the update's effect on features.",
+        "ideal_answer": "The update depends on the sign of the outer product of input and backpropagated vector, but the sign operation removes magnitude information from g_i, making the update's effect scale with the input dimension d1 only. The output dimension d2 influences the direction but not the magnitude of the update's effect on features, hence the RMS norm squared depends solely on d1."
+      },
+      {
+        "concept_question": "How does defining norms over output features rather than directly over parameter matrices affect the design of optimization algorithms like SGD or Adam?",
+        "hint": "Consider the relationship between parameter changes and their impact on feature representations.",
+        "ideal_answer": "Defining norms over output features aligns the optimization constraints with the actual changes in the network's functional output rather than raw parameter changes. This can lead to parameter updates that preserve or control feature magnitudes more directly, potentially improving training stability and generalization by focusing on meaningful changes in the network's behavior."
+      }
+    ],
+    "2": [
+      {
+        "concept_question": "Why does maximal update parameterization (μP) help preserve feature learning as the network width changes in MLPs?",
+        "hint": "Think about how parameter scaling affects gradient magnitudes and feature representations during training.",
+        "ideal_answer": "Maximal update parameterization scales parameters and learning rates so that the magnitude of feature updates remains consistent regardless of network width. This preserves meaningful feature learning by preventing gradients from vanishing or exploding as width changes, ensuring that wider networks learn features as effectively as narrower ones."
+      },
+      {
+        "concept_question": "How might changing the width of a network without adjusting parameterization affect the training dynamics and final learned features?",
+        "hint": "Consider the effect of width on signal propagation and gradient magnitudes under standard parameterizations.",
+        "ideal_answer": "Without appropriate scaling, increasing network width can cause gradients to diminish or explode, leading to poor training dynamics. This can prevent the network from effectively learning features, causing wider networks to underperform or require different hyperparameter tuning compared to narrower ones."
+      }
+    ],
+    "3": [
+      {
+        "concept_question": "Why is the 1/fanin scaling for Adam learning rates in hidden layers important for feature learning, as supported by both lecture arguments and the referenced paper?",
+        "hint": "Consider how fan-in affects gradient magnitudes and parameter updates in deep networks.",
+        "ideal_answer": "The 1/fanin scaling ensures that the magnitude of parameter updates remains balanced as layer width changes, preventing gradients from shrinking or growing excessively. This balance is critical for stable feature learning, as it maintains consistent update sizes relative to the number of inputs each neuron receives."
+      },
+      {
+        "concept_question": "What does Desideratum 1 imply about the RMS norms of features and their updates, and why is this behavior desirable for feature learning?",
+        "hint": "Think about how stable and sufficiently large feature norms impact learning representations.",
+        "ideal_answer": "Desideratum 1 requires that feature norms and their updates scale as Θ(√n_ℓ), ensuring features neither vanish nor explode with layer width. This stability enables effective learning of representations by maintaining meaningful signal strength and gradient flow throughout the network."
+      },
+      {
+        "concept_question": "What key assumption allows the derivation of lower bounds on the RMS norms of features and their updates in the context of the paper's Condition 1?",
+        "hint": "Consider assumptions about independence or distributional properties of activations and gradients.",
+        "ideal_answer": "The key assumption is that the activations and updates are sufficiently uncorrelated or have bounded covariance structure, allowing concentration of measure arguments. This ensures that RMS norms do not collapse to zero and maintain a lower bound proportional to √n_ℓ."
+      }
+    ],
+    "4": [
+      {
+        "concept_question": "Why can the gradient of the expectation ∇_θ F(θ) be expressed as an expectation involving the score function ∇_θ log p_θ(x) in the general case?",
+        "hint": "Recall the log-derivative trick and how differentiation under the integral sign works for probability densities.",
+        "ideal_answer": "Because p_θ(x) is differentiable with respect to θ, we can write ∇_θ p_θ(x) = p_θ(x) ∇_θ log p_θ(x). Differentiating the expectation integral and rearranging leads to expressing ∇_θ F(θ) as an expectation over p_θ(x) of f(x) times the score function ∇_θ log p_θ(x). This is the basis of the score function (REINFORCE) estimator."
+      },
+      {
+        "concept_question": "What is the advantage of rewriting the gradient ∇_μ F(μ) as an expectation over a fixed distribution (e.g., standard normal) using a reparameterization trick?",
+        "hint": "Consider variance reduction and ease of gradient estimation in stochastic optimization.",
+        "ideal_answer": "Rewriting the gradient as an expectation over a fixed distribution decouples the randomness from the parameters, allowing gradients to be computed by backpropagation through deterministic transformations. This often reduces variance of gradient estimates and enables more efficient and stable optimization compared to score function estimators."
+      },
+      {
+        "concept_question": "How does the existence of a deterministic function g(z, θ) that transforms a fixed random variable z into samples of p_θ(x) justify the reparameterization gradient estimator formula?",
+        "hint": "Think about the chain rule and how parameter dependence is moved inside the function g.",
+        "ideal_answer": "If x = g(z, θ) with z ~ p(z) independent of θ, then the gradient ∇_θ F(θ) can be computed by differentiating through g using the chain rule: ∇_θ F(θ) = E_z[∇_θ g(z, θ)^T ∇_x f(x)]. This moves the parameter dependence inside the deterministic function, enabling low-variance gradient estimates via backpropagation."
+      }
+    ],
+    "5": [
+      {
+        "concept_question": "How does tensor rematerialization trade off computation for memory during backpropagation in deep networks?",
+        "hint": "Consider what is stored and what is recomputed during the backward pass.",
+        "ideal_answer": "Tensor rematerialization stores only a subset of activations and recomputes others on demand during backpropagation. This reduces memory usage at the cost of additional forward computations, trading increased computation time for lower memory consumption."
+      },
+      {
+        "concept_question": "Why does storing activations for every 5th layer, as opposed to all layers, reduce memory requirements but increase the number of forward operations during backpropagation?",
+        "hint": "Think about how many layers must be recomputed between stored checkpoints.",
+        "ideal_answer": "Storing activations less frequently reduces memory usage since fewer activations are kept. However, to get activations for intermediate layers during backpropagation, multiple forward passes through layers between stored checkpoints are needed, increasing the total forward computations."
+      },
+      {
+        "concept_question": "In the context of tensor rematerialization, what factors determine whether loading activations from disk can be faster or slower than recomputing them, and how does this affect the choice of strategy?",
+        "hint": "Consider relative latencies of computation versus I/O operations and their impact on total backward pass time.",
+        "ideal_answer": "If disk load latency is low enough compared to recomputation time, loading activations can be faster, favoring storage over recomputation. Conversely, if disk access is slow, recomputation may be more efficient despite extra computation. The optimal strategy depends on balancing memory constraints, computation speed, and I/O latency."
+      }
+    ],
+    "6": [
+      {
+        "concept_question": "Why is it important to cite sources and collaborators in homework assignments, especially in technical fields like machine learning?",
+        "hint": "Think about academic integrity and the value of acknowledging contributions.",
+        "ideal_answer": "Citing sources and collaborators maintains academic integrity by giving credit to original ideas and assistance. It fosters a culture of honesty, helps avoid plagiarism, and allows instructors to understand the student's learning process and resource usage."
+      }
+    ]
+  }
+}

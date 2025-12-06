@@ -1,0 +1,114 @@
+{
+  "homework_id": "hw11",
+  "questions": {
+    "1": [
+      {
+        "concept_question": "Why does increasing the rank parameter k in LoRA potentially reduce underfitting when adapting a pretrained model?",
+        "hint": "Consider the expressiveness of the low-rank adaptation matrix AB as k changes.",
+        "ideal_answer": "Increasing k increases the rank of the adaptation matrix AB, allowing it to represent more complex changes to the pretrained weight matrix W0. This added flexibility can help the model better fit the training data, reducing underfitting by capturing more nuanced task-specific features."
+      },
+      {
+        "concept_question": "Why is initializing both A and B to zero problematic for LoRA fine-tuning with SGD?",
+        "hint": "Think about the gradient flow and parameter updates starting from zero initialization.",
+        "ideal_answer": "If both A and B are initialized to zero, the adaptation matrix AB is zero initially, so the model output equals the frozen pretrained weights W0. Since the product AB is zero, gradients with respect to A and B may also be zero or very small, preventing effective updates during training and causing optimization to stall."
+      },
+      {
+        "concept_question": "What are the potential drawbacks of initializing LoRA parameters A and B with Xavier uniform initialization instead of zero initialization?",
+        "hint": "Consider how the scale of A and B affects the initial model output and training stability.",
+        "ideal_answer": "Xavier uniform initialization gives A and B nonzero random values, so the initial adaptation AB can be large and uncalibrated, potentially disrupting the pretrained model's behavior. This can cause unstable training or degrade performance initially, as the model output deviates significantly from the pretrained W0."
+      }
+    ],
+    "2": [
+      {
+        "concept_question": "In the zero-layer Transformer model, why does the prediction for token t depend only on the embedding of token t itself and not on any other tokens?",
+        "hint": "Consider the absence of layers and the role of residual connections in the model.",
+        "ideal_answer": "Since there are no layers to process context, the model output is simply the unembedding of the token embedding at position t. There is no mechanism to incorporate information from other tokens, so predictions depend solely on the token's own embedding, reflecting a non-contextual lookup."
+      },
+      {
+        "concept_question": "How does the equivalence between concatenation and additive independent views of multi-head attention affect interpretability of attention heads?",
+        "hint": "Think about how the output matrices relate and how this influences analysis of individual heads.",
+        "ideal_answer": "The equivalence means that multi-head attention can be viewed as either a single large matrix acting on concatenated head outputs or as a sum of independent heads each with their own output matrix. The additive view simplifies interpretability by allowing analysis of each head separately, understanding their distinct contributions."
+      },
+      {
+        "concept_question": "What does the virtual weight matrix WQK represent in the QK circuit, and how does it determine the attention pattern?",
+        "hint": "Relate WQK to the bilinear form that scores query-key similarity.",
+        "ideal_answer": "WQK = WQT WK combines the query and key projections into a single matrix that defines how residual vectors are compared. It encodes the 'question' the head asks about token relationships, with the bilinear form XT_i WQK X_j scoring how much token i attends to token j based on their residual stream vectors."
+      }
+    ],
+    "3": [
+      {
+        "concept_question": "Why is it important to implement a single attention head correctly before combining multiple heads to form an induction copy head?",
+        "hint": "Consider modularity and correctness in building complex models.",
+        "ideal_answer": "Implementing a single attention head correctly ensures that the fundamental attention computations are accurate. This modular correctness is crucial before combining heads, as errors in a single head would propagate and complicate debugging in the combined induction copy head."
+      }
+    ],
+    "4": [
+      {
+        "concept_question": "Why does the optimal learning rate typically increase with batch size in SGD, and what functional form does this relationship resemble?",
+        "hint": "Consider variance reduction in gradient estimates as batch size grows.",
+        "ideal_answer": "Larger batch sizes reduce the variance of gradient estimates, allowing larger learning rates without destabilizing training. Empirically, the optimal learning rate often scales roughly linearly or sublinearly with batch size, resembling a power law or linear function."
+      },
+      {
+        "concept_question": "How do scaling laws for learning rate differ between linear regression and MLP models when varying batch size?",
+        "hint": "Think about model complexity and nonlinearity effects on optimization dynamics.",
+        "ideal_answer": "Linear regression models often exhibit more predictable scaling laws with batch size, while MLPs, due to their nonlinearities and complex loss landscapes, may show different or less smooth scaling behavior, requiring more careful tuning of learning rates."
+      },
+      {
+        "concept_question": "Why might the learning rate scaling behavior differ when using Adam optimizer compared to SGD?",
+        "hint": "Consider Adam's adaptive learning rate adjustments per parameter.",
+        "ideal_answer": "Adam adapts learning rates individually based on moment estimates, reducing sensitivity to batch size changes. Therefore, the optimal learning rate may scale less with batch size or follow a different pattern compared to SGD, which uses a fixed global learning rate."
+      }
+    ],
+    "5": [
+      {
+        "concept_question": "How does the Chinchilla scaling law balance model size and dataset size to minimize loss for a fixed compute budget?",
+        "hint": "Think about the trade-off between parameter count and data quantity given fixed compute C = C0 N D.",
+        "ideal_answer": "Chinchilla scaling law finds the optimal N and D that minimize loss by balancing the terms A/N^α and B/D^β under the constraint that compute C0 N D = C. Increasing model size reduces model error but requires more data to avoid underfitting, while increasing data size reduces data error but requires a smaller model. The law prescribes the optimal trade-off."
+      },
+      {
+        "concept_question": "Why is the rank of the output-value matrix WOV in attention heads bounded by the head dimension dhead, and what does this imply about information flow?",
+        "hint": "Consider matrix dimensions and linear algebra rank properties.",
+        "ideal_answer": "WOV = WO WV is a product of matrices with inner dimension dhead, so its rank ≤ dhead. This implies attention heads can only write updates to a low-dimensional subspace of the residual stream, limiting the complexity of information they can inject per head."
+      },
+      {
+        "concept_question": "How does the SVD decomposition of WOV characterize the read and write subspaces of an attention head, and what happens to input information orthogonal to the read subspace?",
+        "hint": "Relate U, Σ, V matrices to input and output subspaces and singular values.",
+        "ideal_answer": "V columns span the read subspace, directions in the input residual vector that the head can extract information from. U columns span the write subspace, the directions in the output residual stream where information is written. Input components orthogonal to the read subspace are ignored (mapped to zero), so the head cannot extract or transmit that information."
+      }
+    ],
+    "6": [
+      {
+        "concept_question": "In soft prompting with a frozen GPT model, which output tokens contribute to the loss when training the soft prompt for chain-of-thought reasoning?",
+        "hint": "Recall the target sequence is shifted by one relative to the input sequence.",
+        "ideal_answer": "The loss is computed on output tokens corresponding to the reasoning tokens, answer token, and any subsequent tokens that the model must predict correctly. Specifically, tokens after the soft prompt (starting from the first reasoning token) are used for loss, since the soft prompt influences these predictions."
+      },
+      {
+        "concept_question": "Why might soft prompting require far fewer trainable parameters than full finetuning of a language model?",
+        "hint": "Consider which parts of the model are updated during training.",
+        "ideal_answer": "Soft prompting trains only a small set of vectors prepended to the input, typically a few tokens worth of embeddings, while the rest of the model parameters remain frozen. Thus, the number of trainable parameters is proportional to the prompt length times embedding dimension, much smaller than the full model's billions of parameters."
+      },
+      {
+        "concept_question": "Why might soft prompts not always outperform hard prompts of the same length in validation performance?",
+        "hint": "Consider the expressiveness and optimization challenges of soft vs hard prompts.",
+        "ideal_answer": "While soft prompts are continuous and can represent more nuanced information, they may be harder to optimize or may not generalize as well as well-crafted hard prompts. Thus, soft prompt performance is not guaranteed to always be better than hard prompts of the same length."
+      }
+    ],
+    "7": [
+      {
+        "concept_question": "How does the distribution of weights in different layers influence pruning effectiveness in TinyML models?",
+        "hint": "Think about sparsity and the presence of many near-zero weights.",
+        "ideal_answer": "Weight distributions often have many small-magnitude weights concentrated near zero, which can be pruned with minimal impact on accuracy. Layers with such distributions are more amenable to pruning, enabling effective compression without large accuracy loss."
+      },
+      {
+        "concept_question": "Why does increasing pruning sparsity generally decrease model accuracy, and why do some layers have different sensitivity to pruning?",
+        "hint": "Consider the role of different layers and the amount of redundancy in their weights.",
+        "ideal_answer": "Higher sparsity removes more weights, reducing model capacity and thus accuracy. Some layers are more sensitive because they contain critical features or have less redundancy, so pruning them aggressively harms performance more than pruning less sensitive layers."
+      },
+      {
+        "concept_question": "Why does removing 30% of channels in channel pruning roughly lead to a 50% reduction in computation?",
+        "hint": "Consider how computation scales with input and output channels in convolutional layers.",
+        "ideal_answer": "Computation in convolutional layers scales with the product of input and output channels. Removing 30% of channels reduces both input and output dimensions involved in convolutions, leading to a multiplicative effect that roughly halves the total computation."
+      }
+    ]
+  }
+}

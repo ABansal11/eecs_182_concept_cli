@@ -1,0 +1,109 @@
+{
+  "homework_id": "hw0",
+  "questions": {
+    "1": [
+      {
+        "concept_question": "How can interacting with modern LLM-based chat systems influence your initial learning goals about deep learning?",
+        "hint": "Consider how exposure to AI tools might change your perception of the field's scope and challenges.",
+        "ideal_answer": "Interacting with LLM-based chat systems can reveal the practical capabilities and current limitations of deep learning, potentially shifting learning goals from theoretical understanding to also include practical applications and ethical considerations. It may also highlight the rapid pace of advancement and the importance of staying updated with new developments."
+      },
+      {
+        "concept_question": "Why is it important to consider multiple perspectives, such as the one presented by David Donoho, when studying deep learning?",
+        "hint": "Think about how different viewpoints can shape your understanding and approach to the subject.",
+        "ideal_answer": "Considering multiple perspectives broadens understanding by challenging assumptions and introducing alternative frameworks, such as the cultural and societal implications of data science at the singularity. This helps in developing a more nuanced and critical approach to deep learning beyond just mathematical models."
+      },
+      {
+        "concept_question": "How can complementary activities and peer or staff guidance enhance your understanding of deep learning beyond the course material?",
+        "hint": "Reflect on the role of collaboration and diverse learning methods in mastering complex topics.",
+        "ideal_answer": "Complementary activities like discussions, projects, and exploring external resources can deepen understanding by applying concepts in varied contexts. Guidance from peers and staff provides feedback, clarifies doubts, and introduces different viewpoints, fostering a collaborative learning environment that supports deeper conceptual grasp."
+      }
+    ],
+    "2": [
+      {
+        "concept_question": "Why is it important to identify the type (scalar, vector, matrix) of a derivative before computing it in vector calculus?",
+        "hint": "Consider how the shape and structure of derivatives affect their interpretation and use in computations.",
+        "ideal_answer": "Identifying the type ensures correct dimensionality and alignment in calculations, preventing errors in matrix operations. It clarifies how derivatives map inputs to outputs, which is crucial for understanding gradients and Jacobians in optimization and learning algorithms."
+      },
+      {
+        "concept_question": "How does the choice of derivative convention (e.g., expressing vector derivatives as row vectors) impact the formulation and interpretation of gradients in machine learning?",
+        "hint": "Think about the compatibility of vector and matrix operations in gradient computations.",
+        "ideal_answer": "Using row vectors for derivatives aligns with the convention that gradients act on column vectors to produce scalars, facilitating consistent and efficient matrix multiplication in backpropagation. This choice affects how gradients are stored and applied, influencing implementation details and clarity."
+      },
+      {
+        "concept_question": "In the derivative ∂/∂x (x^T A x), why does the symmetry of matrix A simplify the expression, and what does this imply about the role of matrix properties in differentiation?",
+        "hint": "Recall how symmetric matrices relate to their transpose and how this affects quadratic forms.",
+        "ideal_answer": "If A is symmetric, then A = A^T, so ∂/∂x (x^T A x) simplifies to 2 x^T A. This shows that matrix properties like symmetry can reduce complexity in derivatives, highlighting the importance of leveraging such properties for more elegant and computationally efficient expressions."
+      }
+    ],
+    "3": [
+      {
+        "concept_question": "Why does the least-squares solution involve the pseudo-inverse of the data matrix X, and how does the SVD facilitate understanding this solution?",
+        "hint": "Consider how SVD decomposes X and how it relates to invertibility and dimensionality.",
+        "ideal_answer": "The pseudo-inverse provides a generalized inverse for non-square or rank-deficient matrices, enabling least-squares solutions. SVD decomposes X into orthonormal bases and singular values, clarifying how to invert or regularize components corresponding to non-zero singular values, thus illuminating the structure of the solution."
+      },
+      {
+        "concept_question": "What is the conceptual difference between the overdetermined (m > n) and underdetermined (m < n) systems in terms of solutions to Xw = y?",
+        "hint": "Think about the number of equations versus unknowns and the implications for solution uniqueness.",
+        "ideal_answer": "In overdetermined systems, there are more equations than unknowns, typically leading to no exact solution but a best-fit via least squares. In underdetermined systems, there are fewer equations than unknowns, resulting in infinitely many solutions, where the minimum-norm solution is often chosen for regularity and stability."
+      },
+      {
+        "concept_question": "Why is the matrix A in the least-squares solution called the left-inverse, and similarly, why is the matrix B in the min-norm solution called the right-inverse?",
+        "hint": "Consider how these matrices interact with X when multiplied from different sides.",
+        "ideal_answer": "Matrix A is called the left-inverse because multiplying it on the left of X yields the identity on the column space, effectively reversing X's action in an overdetermined system. Similarly, B is the right-inverse because multiplying X on the right by B yields the identity on the row space, providing the minimum-norm solution in underdetermined systems."
+      }
+    ],
+    "4": [
+      {
+        "concept_question": "How does the addition of the λ∥w∥² term in ridge regression affect the optimization landscape compared to ordinary least squares?",
+        "hint": "Think about the role of regularization on the solution's stability and complexity.",
+        "ideal_answer": "The λ∥w∥² term penalizes large weights, making the optimization problem strongly convex and improving numerical stability. It shrinks coefficients towards zero, reducing overfitting and multicollinearity effects, leading to more robust and generalizable models."
+      },
+      {
+        "concept_question": "From the SVD perspective, how does ridge regression modify the singular values, and what is the effect when singular values are much smaller or larger than λ?",
+        "hint": "Consider how adding λI shifts eigenvalues and affects inversion.",
+        "ideal_answer": "Ridge regression effectively adds λ to the squared singular values, preventing small singular values from causing large inverses. When σi << λ, the corresponding components are heavily shrunk, reducing their influence. When σi >> λ, the effect is minimal, preserving important data directions."
+      },
+      {
+        "concept_question": "Explain how ridge regression can be interpreted as a Maximum A Posteriori (MAP) estimate with a Gaussian prior on the weights.",
+        "hint": "Relate the regularization term to a prior distribution in Bayesian inference.",
+        "ideal_answer": "The λ∥w∥² penalty corresponds to assuming a Gaussian prior N(0, I) on weights w, expressing belief that weights are likely small. The MAP estimate maximizes the posterior probability of w given data, combining likelihood with this prior, thus framing ridge regression as Bayesian regularization."
+      }
+    ],
+    "5": [
+      {
+        "concept_question": "Why is the gradient of the ReLU at zero defined as zero in this problem, and how does this choice affect training dynamics?",
+        "hint": "Consider the non-differentiability of ReLU at zero and practical implications for gradient-based optimization.",
+        "ideal_answer": "Defining the gradient at zero as zero avoids ambiguity and prevents unstable or undefined updates at the elbow point. This choice simplifies training by effectively treating the function as inactive at zero, which can slow learning near the elbow but maintains consistent gradient flow elsewhere."
+      },
+      {
+        "concept_question": "How do changes in the slope and elbow location of a single ReLU unit during gradient descent reflect the network's adaptation to training data?",
+        "hint": "Think about how parameters w and b control the activation region and output scaling.",
+        "ideal_answer": "Gradient updates adjust w and b to shift the elbow (threshold) and slope, effectively changing where the ReLU activates and how steeply it responds. This allows the network to better fit data by modifying the shape and position of piecewise linear segments, enabling flexible function approximation."
+      },
+      {
+        "concept_question": "In the context of a 1-hidden layer ReLU network, how does the location of each ReLU's elbow influence the overall function learned by the network?",
+        "hint": "Consider the role of activation thresholds in piecewise linear function construction.",
+        "ideal_answer": "Each ReLU's elbow determines the input region where the unit switches from inactive to active, shaping the piecewise linear segments that compose the network's output. Adjusting elbow locations allows the network to partition input space adaptively, enabling complex nonlinear approximations."
+      }
+    ],
+    "6": [
+      {
+        "concept_question": "Why might training a deeper fully-connected network (e.g., five layers) be more challenging than training a shallower one (e.g., three layers)?",
+        "hint": "Consider issues like vanishing gradients, optimization landscapes, and model capacity.",
+        "ideal_answer": "Deeper networks can suffer from vanishing or exploding gradients, making optimization harder. They also have more parameters, increasing the risk of overfitting and requiring more careful initialization and regularization. However, they can model more complex functions if trained effectively."
+      }
+    ],
+    "7": [
+      {
+        "concept_question": "Why is it important to document sources and collaborators when completing homework assignments in machine learning?",
+        "hint": "Think about academic integrity and collaborative learning benefits.",
+        "ideal_answer": "Documenting sources and collaborators maintains academic honesty, giving credit where due and avoiding plagiarism. It also fosters a culture of transparency and collaboration, which is essential in scientific research and learning communities."
+      },
+      {
+        "concept_question": "How can reflecting on the time spent and resources used during homework help improve future learning experiences?",
+        "hint": "Consider feedback loops and resource allocation in learning processes.",
+        "ideal_answer": "Reflecting on time and resources helps identify effective study strategies and areas needing improvement. It informs instructors about workload appropriateness and guides students to optimize their learning efficiency and seek better support when necessary."
+      }
+    ]
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "homework_id": "hw2",
+  "questions": {
+    "1": [
+      {
+        "concept_question": "How does the choice of norm in the penalty term affect the nature of the optimizer update and its behavior?",
+        "hint": "Consider how different norms measure distance and how that impacts the shape of the penalty and the resulting update direction.",
+        "ideal_answer": "The choice of norm defines the geometry of the neighborhood around the current parameters. Using the Euclidean norm (L2) leads to updates that are scaled gradient steps, resulting in standard gradient descent. Using the infinity norm (L∞) constrains the maximum coordinate-wise change, leading to updates that resemble sign-based methods like the sign gradient descent or the update rule in the Adam optimizer with max-norm constraints. Thus, the norm affects both the direction and magnitude distribution of parameter updates."
+      },
+      {
+        "concept_question": "Why does adding a squared norm penalty to the linearized loss approximation lead to a closed-form solution for the update step?",
+        "hint": "Think about the optimization problem as a quadratic function with a linear term and a quadratic penalty.",
+        "ideal_answer": "Adding a squared norm penalty to the linearized loss creates a strongly convex quadratic objective in the update variable. This ensures a unique minimizer that can be found by setting the gradient of the objective to zero. The closed-form solution arises because the problem reduces to minimizing a quadratic function, which is analytically solvable by simple algebraic manipulation."
+      },
+      {
+        "concept_question": "How does the update derived from the infinity norm penalty relate to the concept of coordinate-wise updates in optimization algorithms?",
+        "hint": "Consider how the infinity norm focuses on the maximum absolute coordinate and how that influences the update vector components.",
+        "ideal_answer": "The infinity norm penalty limits the maximum change allowed in any single coordinate, effectively enforcing uniform step sizes across coordinates. This leads to updates where each coordinate moves by the same magnitude but possibly different signs, which is characteristic of coordinate-wise update methods like signSGD. This contrasts with the Euclidean norm where the update magnitude can vary across coordinates."
+      }
+    ],
+    "2": [
+      {
+        "concept_question": "How does the adaptive scaling matrix Mt in the simplified Adam optimizer affect the convergence compared to vanilla SGD?",
+        "hint": "Think about how Mt normalizes gradient components based on their historical magnitudes.",
+        "ideal_answer": "The adaptive scaling matrix Mt rescales each coordinate of the gradient inversely proportional to the root mean square of past gradients, effectively normalizing updates per coordinate. This helps balance learning rates across parameters with different gradient scales, leading to potentially faster or more stable convergence compared to vanilla SGD which uses the same learning rate for all coordinates."
+      },
+      {
+        "concept_question": "Why does feature rescaling before training with SGD affect the final solution, and how can it be reversed to obtain a solution in original coordinates?",
+        "hint": "Consider the effect of scaling on the optimization landscape and parameter values.",
+        "ideal_answer": "Feature rescaling changes the relative scale of each input dimension, which affects the conditioning of the optimization problem and can improve convergence speed. After training on scaled features, the learned parameters correspond to the scaled space, so converting back to original coordinates involves adjusting parameters inversely by the scaling factors to maintain the same predictive function."
+      },
+      {
+        "concept_question": "What is the geometric interpretation of the solution vector that vanilla SGD converges to in the given linear regression problem?",
+        "hint": "Consider the loss function and the linear equation defining the data point.",
+        "ideal_answer": "Vanilla SGD converges to the parameter vector that minimizes the squared error for the single training point, which lies on the hyperplane defined by [1, 0.1, 0.01]θ = 1. Since there are infinitely many solutions satisfying this, the algorithm converges to the minimum norm solution determined by the initialization and step size, effectively projecting onto this hyperplane."
+      }
+    ],
+    "3": [
+      {
+        "concept_question": "Why does He initialization help in training deep neural networks compared to naive initialization methods?",
+        "hint": "Think about how initialization affects the variance of activations and gradients through layers.",
+        "ideal_answer": "He initialization sets the initial weights to maintain the variance of activations and gradients throughout the network, especially for ReLU activations. This prevents vanishing or exploding gradients, allowing signals to propagate effectively and enabling more stable and faster training compared to naive initializations that do not account for layer size."
+      },
+      {
+        "concept_question": "How do different optimizers affect the gradient norm during training, and what does this indicate about their behavior?",
+        "hint": "Consider how adaptive methods adjust learning rates and how that impacts gradient magnitudes over time.",
+        "ideal_answer": "Optimizers like Adam adaptively scale gradients, often leading to more stable or smaller gradient norms over training, while SGD may have larger or more fluctuating gradient norms. Observing gradient norms helps understand optimizer stability and convergence behavior; decreasing norms typically indicate approaching minima."
+      }
+    ],
+    "4": [
+      {
+        "concept_question": "What do the local linearization features of a neural network represent, and why are they important for understanding the network’s behavior?",
+        "hint": "Consider the role of the Jacobian of the network output with respect to parameters.",
+        "ideal_answer": "Local linearization features correspond to the derivatives of the network output with respect to parameters, capturing how small changes in parameters affect the output. They form a feature matrix that approximates the network as a linear model locally, providing insights into the network’s sensitivity and the directions in parameter space that most influence predictions."
+      },
+      {
+        "concept_question": "How does the singular value decomposition (SVD) of the feature matrix help in understanding the training dynamics of the linearized model?",
+        "hint": "Think about what singular values and singular vectors represent in terms of feature importance and directions.",
+        "ideal_answer": "The SVD decomposes the feature matrix into orthogonal directions (singular vectors) ordered by their importance (singular values). Large singular values correspond to directions in parameter space where the model is most sensitive, which dominate training dynamics. Visualizing these principal features helps understand which parameter combinations most affect the output and how the model fits data."
+      },
+      {
+        "concept_question": "What is the effect of adding a second hidden layer on the local linearization features and their singular values?",
+        "hint": "Consider how network depth affects the complexity and dimensionality of the feature space.",
+        "ideal_answer": "Adding a second hidden layer increases the number of parameters and the complexity of the network, leading to a richer and higher-dimensional feature space. This typically results in more singular values with significant magnitude, indicating more directions of sensitivity and potentially more complex training dynamics and representational capacity."
+      }
+    ],
+    "5": [
+      {
+        "concept_question": "How do communication patterns differ between All-to-All, Parameter Server, and Ring All-Reduce distributed training paradigms, and what are the implications for scalability?",
+        "hint": "Consider the number of messages and their sizes in relation to the number of workers and parameters.",
+        "ideal_answer": "All-to-All requires every worker to communicate with every other, leading to O(n^2) messages, which can be costly as n grows. Parameter Server centralizes communication, with 2n messages per iteration, but the server can become a bottleneck. Ring All-Reduce arranges workers in a ring and passes messages sequentially, requiring O(n) messages per iteration with smaller message sizes, improving scalability and bandwidth efficiency."
+      },
+      {
+        "concept_question": "Why is it important that the model parameter size p is divisible by the number of workers n in Ring All-Reduce?",
+        "hint": "Think about how gradients are split and aggregated across workers.",
+        "ideal_answer": "In Ring All-Reduce, the gradients are split into equal-sized chunks to be passed around the ring. If p is divisible by n, each worker handles an equal chunk size, simplifying communication and synchronization. Otherwise, uneven chunk sizes complicate the protocol and can lead to load imbalance or implementation complexity."
+      }
+    ],
+    "6": [
+      {
+        "concept_question": "Why do local optima pose challenges for naive gradient descent in optimizing complex objective functions, and how can smoothing techniques help?",
+        "hint": "Consider the landscape of the objective and how smoothing alters it.",
+        "ideal_answer": "Local optima trap naive gradient descent, preventing it from reaching the global optimum. Smoothing techniques, like convolving the objective with a Gaussian kernel, flatten sharp valleys and peaks, reducing the number of local optima and enlarging basins of attraction around global optima, thus improving the chance of convergence to better solutions."
+      },
+      {
+        "concept_question": "What is the intuition behind using Monte Carlo estimates and reparameterization gradients to optimize difficult objectives?",
+        "hint": "Think about how these methods approximate gradients when closed-form expressions are unavailable or noisy.",
+        "ideal_answer": "Monte Carlo estimates approximate gradients by sampling perturbations and averaging their effects, providing stochastic but unbiased gradient estimates. Reparameterization gradients transform stochastic variables into deterministic functions of noise, enabling low-variance gradient estimates by pushing parameters in directions that increase expected objective values, improving optimization efficiency."
+      },
+      {
+        "concept_question": "Why might naive gradient descent perform poorly on quantized or non-smooth objective functions, and can reparameterization gradients be applied in such cases?",
+        "hint": "Consider the differentiability and gradient information availability in quantized functions.",
+        "ideal_answer": "Naive gradient descent relies on smooth gradients, which quantized or non-smooth functions lack, causing gradients to be zero or undefined and leading to poor or no progress. Reparameterization gradients require differentiability to backpropagate through stochastic variables, so they cannot be directly applied to quantized functions without smoothing or relaxation."
+      }
+    ],
+    "7": [
+      {
+        "concept_question": "Why is it important to cite sources and collaborators in academic work, especially in homework assignments?",
+        "hint": "Consider academic integrity and the value of acknowledging help.",
+        "ideal_answer": "Citing sources and collaborators maintains academic integrity by giving credit to original ideas and assistance, preventing plagiarism. It fosters transparency, encourages collaboration, and helps instructors understand students' learning processes and resource usage."
+      },
+      {
+        "concept_question": "How can reflecting on the time spent and resources used during homework help improve learning and course design?",
+        "hint": "Think about feedback loops between students and instructors.",
+        "ideal_answer": "Reflecting on time and resources helps students manage their study habits and identify effective strategies. For instructors, it provides feedback on homework difficulty and resource effectiveness, enabling adjustments to improve learning outcomes and workload balance."
+      }
+    ]
+  }
+}

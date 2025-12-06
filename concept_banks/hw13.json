@@ -1,0 +1,58 @@
+{
+  "homework_id": "hw13",
+  "questions": {
+    "1": [
+      {
+        "concept_question": "Why does adding independent Gaussian noise with variance Δt at each small interval in the forward diffusion process lead to the final distribution X1 having variance approximately 1?",
+        "hint": "Consider the accumulation of variance over many small independent noise additions and the initial variance σ².",
+        "ideal_answer": "Each small noise addition with variance Δt accumulates over T = 1/Δt steps, summing to total variance approximately 1. Since σ² ≪ 1, the initial variance is negligible compared to the noise added, so X1 ends up approximately distributed as N(0,1)."
+      },
+      {
+        "concept_question": "How does the conditional distribution (Xt−Δt | Xt = xt) reflect the nature of the reverse diffusion step in DDPM, and why is the variance term important for sampling?",
+        "hint": "Think about how the conditional distribution guides the denoising step and the role of stochasticity in reverse diffusion.",
+        "ideal_answer": "The conditional distribution represents the probabilistic backward step, where Xt−Δt is inferred from Xt. The variance term captures uncertainty and ensures diversity in samples; without it, the reverse process would deterministically collapse, losing sample variability."
+      },
+      {
+        "concept_question": "Why does naively applying only the conditional mean mapping backward in the reverse diffusion process lead to samples with too little variance, and what does this imply about the necessity of noise in DDPM reverse steps?",
+        "hint": "Consider the effect of repeated deterministic contractions on variance over many steps.",
+        "ideal_answer": "Repeatedly applying only the conditional mean contracts the variance multiplicatively, leading to a final variance much smaller than the original σ². This shows that stochastic noise at each reverse step is essential to maintain the correct variance and generate realistic diverse samples."
+      }
+    ],
+    "2": [
+      {
+        "concept_question": "Why is the Bradley-Terry model a suitable choice for modeling human preference data in RLHF, and how does it convert discrete preferences into a continuous optimization problem?",
+        "hint": "Focus on how the model uses reward differences and sigmoid functions to represent preference probabilities.",
+        "ideal_answer": "The Bradley-Terry model expresses the probability of preferring one output over another as a sigmoid of their reward difference, turning discrete rankings into continuous probabilities. This allows framing preference learning as a differentiable binary classification problem, enabling gradient-based optimization."
+      },
+      {
+        "concept_question": "What is the significance of the partition function Z(x) in the optimal policy expression πθ*(y|x) = (1/Z(x)) πref(y|x) exp(1/β rϕ(x,y)), and why does it pose practical challenges?",
+        "hint": "Consider the size of the output space Y and the computational cost of summing over all possible outputs.",
+        "ideal_answer": "Z(x) normalizes the policy distribution but requires summing over all possible outputs y in Y, which is often exponentially large or infinite in language models. This makes direct computation infeasible, complicating practical use of the optimal policy expression."
+      },
+      {
+        "concept_question": "How does expressing the reward function rϕ(x,y) in terms of the policy πθ*, reference πref, and partition function Z(x) enable the derivation of the DPO loss that bypasses explicit reward modeling?",
+        "hint": "Think about substituting the reward into the Bradley-Terry model and the role of canceling terms.",
+        "ideal_answer": "By rewriting rϕ(x,y) as β log(πθ*(y|x)/πref(y|x)) + β log Z(x), substituting into the Bradley-Terry model causes Z(x) to cancel out, leaving preference probabilities expressed solely via policy ratios. This allows direct optimization of the policy with a binary cross-entropy loss, eliminating the need for a separate reward model."
+      }
+    ],
+    "3": [
+      {
+        "concept_question": "Why is it important to cite sources and collaborators when working on homework assignments, especially in collaborative environments?",
+        "hint": "Consider academic integrity and the value of acknowledging contributions.",
+        "ideal_answer": "Citing sources and collaborators maintains academic honesty, gives credit to those who contributed ideas or assistance, and helps instructors understand the learning process. It also fosters a culture of transparency and respect in collaborative work."
+      }
+    ],
+    "4": [
+      {
+        "concept_question": "How does the forward diffusion process gradually transform a data sample into isotropic Gaussian noise, and what role does the parameter αt play in this transformation?",
+        "hint": "Consider the effect of iterative noise addition and the closed-form expression for q(xt|x0).",
+        "ideal_answer": "The forward diffusion adds Gaussian noise at each step, progressively degrading the original data. The parameter αt controls the scaling of the original sample in q(xt|x0), shrinking its influence over time, while (1−αt) controls the noise variance, ensuring that as t increases, xt approaches isotropic Gaussian noise."
+      },
+      {
+        "concept_question": "Why is the reverse conditional distribution q(xt−1|xt,x0) tractable and Gaussian, and how does Bayes Rule facilitate its derivation?",
+        "hint": "Think about the Gaussianity of forward transitions and conditional independence assumptions.",
+        "ideal_answer": "Because the forward process is Gaussian and Markovian, applying Bayes Rule to q(xt|xt−1) and q(xt|x0) yields a Gaussian posterior for q(xt−1|xt,x0). The conjugacy of Gaussians ensures tractability, enabling closed-form expressions for the mean and variance of the reverse conditional."
+      }
+    ]
+  }
+}

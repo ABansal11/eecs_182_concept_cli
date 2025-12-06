@@ -1,0 +1,106 @@
+{
+  "homework_id": "hw7",
+  "questions": {
+    "1": [
+      {
+        "concept_question": "Why do RNNs suffer from vanishing or exploding gradients when backpropagating through many timesteps?",
+        "hint": "Consider how repeated multiplication by weight matrices affects gradient magnitude over time.",
+        "ideal_answer": "RNN gradients are computed as products of derivatives at each timestep. If the weight matrices have eigenvalues less than one, gradients shrink exponentially (vanish). If eigenvalues exceed one, gradients grow exponentially (explode). This repeated multiplication through many timesteps causes gradients to either vanish or explode, making learning long-range dependencies difficult."
+      },
+      {
+        "concept_question": "How do nonlinearities like tanh and ReLU affect the stability of gradients in RNNs compared to a linear RNN?",
+        "hint": "Think about the range and derivative properties of tanh and ReLU activations.",
+        "ideal_answer": "Tanh squashes inputs between -1 and 1, which can help keep activations and gradients bounded, but its derivatives can be small, causing vanishing gradients. ReLU does not saturate for positive inputs, allowing gradients to flow better, but can cause exploding gradients if activations grow large. Compared to linear RNNs, nonlinearities introduce non-constant derivatives that affect gradient flow differently, often improving learning but also introducing vanishing or exploding behavior depending on the activation."
+      },
+      {
+        "concept_question": "Why does predicting at every timestep (last_target_only = False) reduce the vanishing gradient problem in RNN training?",
+        "hint": "Consider how the loss is propagated back through time when multiple outputs are supervised.",
+        "ideal_answer": "When predictions and losses are computed at every timestep, gradients are backpropagated from multiple points in time, providing more direct gradient signals to earlier timesteps. This reduces the reliance on long chains of multiplications through many steps, mitigating vanishing gradients and helping the network learn long-range dependencies more effectively."
+      }
+    ],
+    "2": [
+      {
+        "concept_question": "What ethical or societal risks arise from using RNNs to classify the language of origin of last names?",
+        "hint": "Think about potential biases and misuse of such classification models in real-world contexts.",
+        "ideal_answer": "Using RNNs for last name classification can reinforce stereotypes, enable profiling, or lead to discrimination based on perceived ethnicity or nationality. The model may also reflect biases present in training data, potentially misclassifying or unfairly targeting individuals. Misuse could occur in sensitive contexts like hiring or law enforcement, raising ethical concerns about privacy and fairness."
+      }
+    ],
+    "3": [
+      {
+        "concept_question": "Why do autoencoders learn useful representations without labels, and how does the reconstruction task encourage this?",
+        "hint": "Consider what constraints the reconstruction loss imposes on the learned representation.",
+        "ideal_answer": "Autoencoders learn to compress input data into a low-dimensional representation that retains enough information to reconstruct the input. The reconstruction loss forces the encoder to capture the most salient features of the data, enabling the learned representation to encode meaningful structure useful for downstream tasks, even without explicit labels."
+      },
+      {
+        "concept_question": "How does changing the size of the latent representation in an autoencoder affect reconstruction accuracy and the quality of learned features for downstream tasks?",
+        "hint": "Think about the trade-off between compression and information preservation.",
+        "ideal_answer": "A smaller latent size forces stronger compression, which may degrade reconstruction accuracy but can encourage the model to learn more generalizable features. Larger latent sizes improve reconstruction but may capture noise or redundant information, possibly reducing the usefulness of features for downstream tasks like classification."
+      },
+      {
+        "concept_question": "Why is a linear autoencoder equivalent to PCA when trained to minimize reconstruction error?",
+        "hint": "Consider the optimality conditions and the role of eigenvectors in data reconstruction.",
+        "ideal_answer": "A linear autoencoder with linear encoder and decoder learns to project data onto a lower-dimensional subspace minimizing reconstruction error. This subspace corresponds to the span of the top principal components found by PCA, as both methods solve the same optimization problem of best low-rank approximation of the data."
+      }
+    ],
+    "4": [
+      {
+        "concept_question": "Why is it important to carefully tune hyperparameters like weight decay and batch normalization when training ResNet models efficiently on a single GPU?",
+        "hint": "Consider how these techniques affect training stability and generalization.",
+        "ideal_answer": "Weight decay helps regularize the model to prevent overfitting, while batch normalization stabilizes and accelerates training by normalizing layer inputs. Proper tuning of these hyperparameters ensures efficient use of limited GPU resources by enabling faster convergence and better generalization, which is crucial when scaling training on a single GPU."
+      }
+    ],
+    "5": [
+      {
+        "concept_question": "Why might KMeans fail to cluster a dataset well when the clusters are not spherical or well-separated in Euclidean space?",
+        "hint": "Think about the assumptions KMeans makes about cluster shapes and distances.",
+        "ideal_answer": "KMeans assumes clusters are spherical and separable by Euclidean distance. If clusters have complex shapes or overlap, KMeans may assign points incorrectly because it minimizes within-cluster variance based on Euclidean distance, which does not capture more complex relationships."
+      },
+      {
+        "concept_question": "How does representing data points as nodes in a graph with weighted edges based on distance help in clustering?",
+        "hint": "Consider how graph representations capture relationships beyond simple distances.",
+        "ideal_answer": "Graph representations encode pairwise similarities as edge weights, capturing local neighborhood structures and connectivity. This allows clustering algorithms to leverage the graph topology, which can better represent complex cluster shapes and relationships than raw coordinates."
+      },
+      {
+        "concept_question": "What is the significance of symmetrically normalizing the adjacency matrix in graph-based clustering methods?",
+        "hint": "Think about how normalization affects the influence of nodes with different degrees.",
+        "ideal_answer": "Symmetric normalization scales the adjacency matrix to account for node degrees, preventing high-degree nodes from dominating the graph structure. This balances the influence of nodes, making clustering more robust and reflecting true relationships rather than degree biases."
+      }
+    ],
+    "6": [
+      {
+        "concept_question": "Why is it important to cite sources and collaborators when completing homework assignments in machine learning courses?",
+        "hint": "Consider academic integrity and the value of collaborative learning.",
+        "ideal_answer": "Citing sources and collaborators maintains academic integrity by giving credit for ideas and assistance, avoiding plagiarism. It also fosters transparency and encourages collaborative learning, helping instructors understand the learning process and provide appropriate support."
+      }
+    ],
+    "7": [
+      {
+        "concept_question": "What is a potential problem with passing the encoder's hidden state at each timestep as input to the decoder at the same timestep in an encoder-decoder RNN model?",
+        "hint": "Consider the alignment and timing of information flow between encoder and decoder.",
+        "ideal_answer": "Passing the encoder's hidden state at each timestep to the decoder breaks the sequential dependency and alignment between source and target sequences. It can cause the decoder to receive information out of sync with its own timestep, making learning difficult and potentially degrading translation quality."
+      },
+      {
+        "concept_question": "Why do we use special tokens like <sos> and <eos> in training and evaluating sequence-to-sequence models?",
+        "hint": "Think about how models know when to start and stop generating sequences.",
+        "ideal_answer": "<sos> indicates the start of a sequence, providing a fixed initial input to the decoder, while <eos> signals the end of the sequence, allowing the model to know when to stop generating output. These tokens help structure the generation process and align inputs and outputs during training and evaluation."
+      },
+      {
+        "concept_question": "During evaluation, why does the decoder use its own previous output as input for the next timestep instead of the ground truth tokens?",
+        "hint": "Consider the difference between training and inference modes in sequence generation.",
+        "ideal_answer": "At evaluation, ground truth tokens are unavailable, so the decoder must rely on its own generated outputs as inputs to produce subsequent tokens. This simulates real-world usage but can lead to error accumulation, unlike training where teacher forcing uses ground truth to guide generation."
+      }
+    ],
+    "8": [
+      {
+        "concept_question": "In implementing an ℓ2-regularized linear autoencoder with SGD, why are two linear layers needed and why is MSE loss appropriate?",
+        "hint": "Consider the encoder-decoder structure and the reconstruction objective.",
+        "ideal_answer": "The encoder and decoder are each linear transformations, requiring two linear layers. MSE loss measures the squared difference between input and reconstruction, aligning with the Frobenius norm objective of minimizing reconstruction error, making it the natural choice."
+      },
+      {
+        "concept_question": "How does ℓ2 regularization on the encoder and decoder weights encourage the learned decoder matrix to have approximately orthonormal columns?",
+        "hint": "Think about how minimizing the sum of squared singular values relates to orthonormality.",
+        "ideal_answer": "ℓ2 regularization penalizes large singular values of the weight matrices. The optimal balance minimizes reconstruction error while keeping singular values small and close to one, encouraging the decoder to have orthonormal columns, which preserves energy and stabilizes the representation."
+      }
+    ]
+  }
+}

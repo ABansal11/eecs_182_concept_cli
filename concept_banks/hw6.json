@@ -1,0 +1,82 @@
+{
+  "homework_id": "hw6",
+  "questions": {
+    "1": [
+      {
+        "concept_question": "Why does the choice of optimizer (SGD, SGD with momentum, Adam) affect GPU memory usage during training?",
+        "hint": "Consider what additional variables or states each optimizer maintains for parameter updates.",
+        "ideal_answer": "Different optimizers maintain different amounts of state information per parameter. SGD only stores the parameters and gradients, while SGD with momentum also stores momentum buffers, and Adam maintains both momentum and adaptive learning rate estimates (first and second moments). These extra buffers increase memory usage, making Adam typically the most memory-intensive among the three."
+      },
+      {
+        "concept_question": "How does increasing batch size impact GPU memory utilization and training dynamics in deep neural networks?",
+        "hint": "Think about memory needed for activations and gradients per batch and how batch size affects training speed and accuracy.",
+        "ideal_answer": "Larger batch sizes increase memory usage because more input data and intermediate activations must be stored simultaneously. While larger batches can speed up training per epoch due to parallelism, they may also require adjusting learning rates and can affect generalization. There's a trade-off between batch size, memory constraints, and training efficiency."
+      }
+    ],
+    "2": [
+      {
+        "concept_question": "Why does raising the adjacency matrix A to the power k count the number of walks of length k between nodes in a graph?",
+        "hint": "Consider how matrix multiplication aggregates paths via neighbors at each step.",
+        "ideal_answer": "Each multiplication of A aggregates paths by summing over neighbors. Raising A to the k-th power corresponds to composing k adjacency steps, so the (i,j) entry counts all possible walks of length k from node i to node j by summing over all intermediate nodes at each step."
+      },
+      {
+        "concept_question": "How does the sum aggregation in a GNN layer relate to counting paths in a graph, and what changes if max aggregation is used instead?",
+        "hint": "Think about how summation accumulates counts versus max selects the strongest signal.",
+        "ideal_answer": "Sum aggregation accumulates contributions from all neighbors, effectively counting the number of paths or signals reaching a node. Max aggregation selects the maximum value among neighbors, which can represent the strongest or most dominant signal rather than counting all paths, changing the interpretation from counting to selecting influential neighbors."
+      },
+      {
+        "concept_question": "In representing molecules as graphs for predicting bond breakage, what considerations determine the choice of nodes, edges, and features?",
+        "hint": "Think about what entities correspond to nodes and edges and what information is important for prediction.",
+        "ideal_answer": "Atoms are naturally represented as nodes, bonds as edges. Node features can include atom types, while edge features can encode bond length and type. The graph is typically undirected since bonds are mutual. Global features might include molecule type. This representation captures structural and chemical information relevant for predicting bond breakage."
+      }
+    ],
+    "3": [
+      {
+        "concept_question": "What invariances must a node update function in a GNN respect to be valid on undirected graphs, and why does using max with distinct weights per neighbor violate this?",
+        "hint": "Consider permutation invariance of neighbor messages in undirected graphs.",
+        "ideal_answer": "The update function must be permutation invariant to the order of neighbors because in undirected graphs, neighbor order is arbitrary. Using max with distinct weights per neighbor breaks this invariance since swapping neighbors changes which weight applies, making the function order-dependent and thus invalid for undirected graphs."
+      },
+      {
+        "concept_question": "Why is a residual connection beneficial in the GNN update rule s^l_i = s^{l-1}_i + W_1 (1/n_i) sum_j tanh(W_2 m^{l-1}_{i,j})?",
+        "hint": "Think about gradient flow and training stability in deep networks.",
+        "ideal_answer": "Residual connections allow the network to pass the previous layer's state directly to the next layer, helping gradients flow backward without vanishing. This stabilizes training, enables deeper networks, and allows the model to learn identity mappings easily if needed."
+      },
+      {
+        "concept_question": "How does the number of nodes and average degree in a graph affect the computational complexity and parameter count of a GNN without global state?",
+        "hint": "Consider how message passing scales with nodes and edges and where parameters are stored.",
+        "ideal_answer": "The number of learned parameters depends on the model architecture, not graph size, so doubling nodes does not increase parameters if weights are shared. However, computation scales with the number of edges since messages are passed along edges. If average degree remains constant, computation grows linearly with nodes; if fully connected, computation grows quadratically."
+      }
+    ],
+    "4": [
+      {
+        "concept_question": "What are the advantages and limitations of using TensorBoard for managing deep learning experiments compared to tools like Weights & Biases (wandb)?",
+        "hint": "Think about experiment tracking, visualization, and scalability.",
+        "ideal_answer": "TensorBoard provides easy integration with TensorFlow and PyTorch for visualizing metrics and graphs, but it can be less organized and lacks built-in experiment management and collaboration features. Wandb offers richer experiment tracking, parameter logging, and team collaboration, making it more suitable for large-scale or multi-experiment projects."
+      }
+    ],
+    "5": [
+      {
+        "concept_question": "Why does adding self-loops to the adjacency matrix improve the GNN's ability to incorporate node-specific information?",
+        "hint": "Consider what information a node aggregates from neighbors including itself.",
+        "ideal_answer": "Self-loops allow each node to include its own features during message passing, not just neighbors' features. This ensures that node-specific information is preserved and propagated through layers, improving representation and learning."
+      },
+      {
+        "concept_question": "In semi-supervised node classification on a graph, why might a GNN achieve 100% test accuracy yet still visually misclassify some nodes in embedding plots?",
+        "hint": "Think about the difference between label prediction accuracy and embedding visualization.",
+        "ideal_answer": "The GNN may correctly predict labels (100% accuracy) but embeddings may not perfectly separate classes visually due to dimensionality reduction artifacts or overlapping feature representations. Visualization is a projection and may not fully capture the decision boundaries used by the classifier."
+      }
+    ],
+    "6": [
+      {
+        "concept_question": "Why is scaling the Frobenius norm of a matrix to at most √3 beneficial for the convergence of the Newton-Schulz iteration in the Muon optimizer?",
+        "hint": "Consider the spectral radius and convergence properties related to polynomial roots.",
+        "ideal_answer": "Scaling to √3 ensures the singular values lie within the convergence region of the Newton-Schulz iteration polynomial, avoiding divergence. This choice aligns with the roots of the cubic polynomial governing convergence, improving stability and speed compared to scaling by 1."
+      },
+      {
+        "concept_question": "How does the im2col transformation enable expressing convolutional layers as matrix multiplications, and how does this affect the shape of the convolutional kernel matrix for Muon optimizer compatibility?",
+        "hint": "Think about flattening image patches and kernel dimensions.",
+        "ideal_answer": "Im2col rearranges image patches into columns so convolution becomes a matrix multiplication between a reshaped kernel matrix and the patch matrix. The convolutional kernel of shape (cout, cin, k, k) is reshaped into (cout, cin*k*k), making it compatible with Muon's requirement of 2D matrices (out × in)."
+      }
+    ]
+  }
+}

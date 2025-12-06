@@ -1,0 +1,119 @@
+{
+  "homework_id": "hw5",
+  "questions": {
+    "1": [
+      {
+        "concept_question": "Why do convolutional layers typically generalize better than fully connected layers when processing images?",
+        "hint": "Consider the properties of images and how convolution exploits spatial structure.",
+        "ideal_answer": "Convolutional layers exploit the local spatial structure of images by using shared weights (filters) that scan across the image, capturing local patterns efficiently. This reduces the number of parameters compared to fully connected layers, limiting overfitting and improving generalization. Additionally, convolutions are translation equivariant, meaning they can detect features regardless of their position."
+      },
+      {
+        "concept_question": "How does the stride and padding in convolution affect the output size and the receptive field of the network?",
+        "hint": "Think about how stride changes the step size of the filter and how padding adds border pixels.",
+        "ideal_answer": "Stride controls how far the filter moves at each step, with larger strides reducing output size and effectively downsampling the input. Padding adds extra pixels (usually zeros) around the input, allowing the filter to cover border regions and control output size. Together, stride and padding determine the spatial dimensions of the output and the receptive field, affecting how much context each output unit can see."
+      },
+      {
+        "concept_question": "Why does transpose convolution increase the spatial resolution of the input, and how is it related to standard convolution?",
+        "hint": "Consider the effect of stride and padding on input-output size in both operations.",
+        "ideal_answer": "Transpose convolution can be viewed as the backward operation of convolution, effectively reversing the downsampling effect by inserting zeros (or spacing) between input elements and then applying a filter. This increases spatial resolution because the stride in transpose convolution controls how much the input is upsampled. Unlike standard convolution, which reduces spatial size for stride > 1, transpose convolution swaps input and output dimensions for fixed filter size and stride."
+      }
+    ],
+    "2": [
+      {
+        "concept_question": "What is the fundamental difference between batch normalization and layer normalization in terms of which dimensions are normalized?",
+        "hint": "Think about whether normalization is done across batch samples or across features within a sample.",
+        "ideal_answer": "Batch normalization normalizes across the batch dimension for each feature (or channel), using statistics computed over the batch, height, and width dimensions. Layer normalization normalizes across the features within a single data sample, independent of the batch. This means batchnorm depends on batch statistics, while layernorm depends only on the current sample's features."
+      },
+      {
+        "concept_question": "In a simplified batch normalization without dividing by standard deviation, why does the gradient with respect to input vanish when batch size is 1?",
+        "hint": "Consider how demeaning affects the single input value and its gradient flow.",
+        "ideal_answer": "When batch size is 1, the mean equals the input itself, so demeaning results in zero. Consequently, the output is constant with respect to the input, causing the gradient ∂L/∂x to be zero. This means no gradient flows back through the input, illustrating why batch normalization requires batch statistics to be meaningful."
+      },
+      {
+        "concept_question": "As batch size approaches infinity in the simplified batch normalization, what happens to the gradient with respect to each input and why?",
+        "hint": "Think about the law of large numbers and how the mean estimate stabilizes.",
+        "ideal_answer": "As batch size grows large, the sample mean approaches the true mean, and the demeaning operation becomes stable. The gradient ∂L/∂x for each input approaches the gradient of the loss with respect to the output scaled by γ, minus the average gradient over the batch, reflecting the dependency of each input on the batch mean. This ensures meaningful gradient flow and effective normalization."
+      }
+    ],
+    "3": [
+      {
+        "concept_question": "How does depthwise separable convolution reduce the number of parameters compared to traditional convolution?",
+        "hint": "Consider how the convolution is split into spatial and channel-wise operations.",
+        "ideal_answer": "Depthwise separable convolution splits convolution into two steps: depthwise convolution applies a spatial filter independently to each input channel, and pointwise convolution uses 1x1 filters to combine channels. This decomposition reduces parameters because the depthwise step has fewer parameters (one filter per input channel) and the pointwise step uses small 1x1 filters, avoiding the full cross-channel spatial filters used in traditional convolution."
+      },
+      {
+        "concept_question": "Why can depthwise separable convolutions be seen as a low-rank approximation of traditional convolutions?",
+        "hint": "Think about the factorization of the convolutional kernel tensor.",
+        "ideal_answer": "Traditional convolution filters simultaneously capture spatial and cross-channel correlations, represented as a full 4D tensor. Depthwise separable convolutions approximate this by factorizing the filter into spatial filtering per channel (depthwise) followed by linear combinations across channels (pointwise). This factorization reduces complexity and can be viewed as a low-rank approximation since it decomposes the full filter into simpler components."
+      },
+      {
+        "concept_question": "How might the use of depthwise separable convolutions affect the representational capacity and computational cost of a neural network?",
+        "hint": "Consider trade-offs between parameter count, computation, and expressiveness.",
+        "ideal_answer": "Depthwise separable convolutions drastically reduce parameter count and computational cost, enabling more efficient models. However, because they restrict cross-channel interactions to the pointwise step, they might reduce representational capacity compared to full convolutions. Despite this, many architectures find a good balance, maintaining accuracy while improving efficiency."
+      }
+    ],
+    "4": [
+      {
+        "concept_question": "How does dropout during training correspond to adding a regularization term in the loss function?",
+        "hint": "Think about the expected loss over random dropout masks and its equivalence to a deterministic regularized loss.",
+        "ideal_answer": "Dropout randomly zeroes input features during training, which can be seen as optimizing the expected loss over these random masks. This expectation can be rewritten as a deterministic loss with an additional regularization term that penalizes large weights scaled by the variance of the dropout mask. Thus, dropout implicitly adds a data-dependent regularization encouraging robustness."
+      },
+      {
+        "concept_question": "Why is it necessary to adjust the learned weights after training with dropout to use them at inference time?",
+        "hint": "Consider the difference in input scaling between training (with dropout) and inference (without dropout).",
+        "ideal_answer": "During training, dropout scales the input features by randomly zeroing some and keeping others, effectively scaling the expected input by the dropout probability p. At inference, dropout is not applied, so inputs are not scaled. To compensate, learned weights must be scaled (usually multiplied by p) to maintain consistent output magnitudes and ensure the model behaves similarly during inference."
+      },
+      {
+        "concept_question": "How can a change of variables transform a ridge regression problem with a general regularization matrix into a classical ridge regression with identity regularization?",
+        "hint": "Think about pre-multiplying data and weights by the inverse of the regularization matrix.",
+        "ideal_answer": "By defining a new weight variable as the product of the original regularization matrix and the original weights, and correspondingly transforming the data matrix by multiplying it with the inverse of the regularization matrix, the problem can be rewritten as a classical ridge regression with identity regularization. This change simplifies analysis and connects general regularization to standard ridge regression."
+      }
+    ],
+    "5": [
+      {
+        "concept_question": "Why might weights learned by gradient descent differ from those obtained by the closed-form least squares solution, even without dropout?",
+        "hint": "Consider the role of optimization dynamics and convergence criteria.",
+        "ideal_answer": "Gradient descent approximates the closed-form solution iteratively and may not reach the exact minimum due to finite steps, learning rate choices, or early stopping. Numerical precision and initialization can also cause small differences. Thus, unless gradient descent fully converges, weights may differ slightly from the closed-form solution."
+      },
+      {
+        "concept_question": "How does adding dropout during gradient descent training affect the shape of the training loss curve compared to training without dropout?",
+        "hint": "Think about the stochasticity introduced by dropout and its effect on optimization stability.",
+        "ideal_answer": "Dropout introduces noise by randomly zeroing features during training, causing the training loss curve to become noisier and less smooth compared to training without dropout. This stochasticity can slow convergence and cause fluctuations but also helps prevent overfitting by encouraging robustness."
+      },
+      {
+        "concept_question": "Why does increasing batch size in dropout training change the loss curve and the learned weights compared to smaller batch sizes?",
+        "hint": "Consider the variance of gradient estimates and the effect of averaging over more samples.",
+        "ideal_answer": "Larger batch sizes reduce the variance of gradient estimates, leading to smoother and more stable loss curves. However, with dropout, the randomness in feature masking remains, so the noise is less from data sampling and more from dropout itself. This can affect the learned weights by reducing noise-induced regularization effects, potentially making weights closer to those from closed-form solutions."
+      }
+    ],
+    "6": [
+      {
+        "concept_question": "What are the key intermediate variables in the computational graph of batch normalization during training, and what roles do they play?",
+        "hint": "Think about the statistics computed and normalized values.",
+        "ideal_answer": "The key intermediate variables are the batch mean (µ) and variance (σ²), which are used to normalize the input data (Z). The normalized output is then scaled and shifted by learnable parameters γ and β. These intermediates enable the network to standardize activations and learn optimal scaling and shifting."
+      },
+      {
+        "concept_question": "Why is it important to implement both forward and backward propagation correctly for batch normalization and dropout layers?",
+        "hint": "Consider how gradients flow through these layers during training.",
+        "ideal_answer": "Correct forward propagation ensures proper normalization and stochastic masking, which affect the activations. Accurate backward propagation is crucial for computing gradients with respect to inputs and parameters, enabling effective learning. Errors in backward passes can prevent convergence or cause incorrect updates."
+      },
+      {
+        "concept_question": "How can dropout improve generalization in convolutional neural networks, based on experimental observations?",
+        "hint": "Think about the effect of randomly dropping activations on overfitting.",
+        "ideal_answer": "Dropout randomly zeroes activations during training, preventing co-adaptation of neurons and encouraging redundancy. This acts as a form of regularization, reducing overfitting and improving generalization. Experiments typically show that models with dropout achieve better performance on unseen data."
+      }
+    ],
+    "7": [
+      {
+        "concept_question": "Why is it important to cite sources and collaborators when submitting homework assignments?",
+        "hint": "Think about academic integrity and credit.",
+        "ideal_answer": "Citing sources and collaborators maintains academic integrity by giving proper credit for ideas and assistance. It helps avoid plagiarism, fosters transparency, and respects the contributions of others. This practice is essential for ethical scholarship and learning."
+      },
+      {
+        "concept_question": "How can understanding the time spent and resources used on homework help instructors improve future assignments?",
+        "hint": "Consider feedback loops in course design.",
+        "ideal_answer": "Knowing how much time students spend and what resources they use helps instructors assess workload appropriateness and identify difficult topics. This feedback allows them to adjust assignment difficulty, provide better resources, and improve teaching strategies to enhance learning outcomes."
+      }
+    ]
+  }
+}

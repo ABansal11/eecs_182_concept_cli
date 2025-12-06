@@ -1,0 +1,73 @@
+{
+  "homework_id": "hw8",
+  "questions": {
+    "1": [
+      {
+        "concept_question": "Why can the output of a discrete-time State-Space Model (SSM) be expressed as a convolution of the input sequence with a kernel? What does this kernel represent physically or intuitively?",
+        "hint": "Consider the linear time-invariant nature of the system and how the state evolves from zero initial conditions.",
+        "ideal_answer": "The SSM is linear and time-invariant, so the output at any time depends linearly on past inputs. Starting from zero initial state, the output can be written as a sum of weighted past inputs, which is exactly a convolution. The kernel represents the system's impulse response, describing how the system reacts over time to an impulse input."
+      },
+      {
+        "concept_question": "How does the structure of the state transition matrix A affect the computational complexity of calculating the convolution kernel K for an SSM?",
+        "hint": "Think about how matrix powers and multiplications are computed, and what special structures like diagonal or low-rank imply.",
+        "ideal_answer": "If A has special structure, such as diagonal or diagonal-plus-low-rank, computing powers of A becomes simpler and more efficient. For diagonal A, powers are element-wise exponentiation, reducing complexity. For diagonal-plus-low-rank, low-rank updates and the Sherman-Morrison formula can be used. This reduces the cost of computing the kernel K compared to generic dense matrices."
+      },
+      {
+        "concept_question": "Compare the parallelizability and critical path length of computing the output sequence via convolution with a known kernel versus directly unrolling the SSM recursion. Why is convolution more parallelizable?",
+        "hint": "Consider dependencies between outputs in each approach and how these affect parallel computation.",
+        "ideal_answer": "Direct unrolling involves sequential dependencies since each output depends on the previous state, leading to a critical path length proportional to sequence length L. Convolution with a known kernel involves independent weighted sums over inputs, allowing parallel computation of all outputs and a critical path length logarithmic or constant in L (depending on implementation). Hence, convolution is more parallelizable."
+      }
+    ],
+    "2": [
+      {
+        "concept_question": "Why might a convolution-based approach to implementing the SSM forward pass be more efficient than a recurrent unrolling approach on GPUs?",
+        "hint": "Think about how GPUs handle parallel operations and the nature of convolution versus sequential computation.",
+        "ideal_answer": "GPUs excel at parallel operations such as convolutions, which can be implemented with highly optimized libraries and parallelized across input sequences. Recurrent unrolling is inherently sequential, limiting parallelism. Thus, convolution-based approaches better utilize GPU parallelism, often resulting in faster runtimes."
+      },
+      {
+        "concept_question": "How does constraining the weight matrix W to be diagonal enable the use of depth-wise convolutions, and why does this improve efficiency?",
+        "hint": "Consider how diagonal W affects channel interactions and the computational cost of convolutions.",
+        "ideal_answer": "Diagonal W means each channel evolves independently without cross-channel mixing. This allows the use of depth-wise convolutions, which apply separate filters per channel, reducing computation compared to full convolutions that mix channels. This structure reduces complexity and improves efficiency."
+      },
+      {
+        "concept_question": "What are the trade-offs between implementing the SSM forward pass on CPU versus GPU, especially when using recurrent versus convolutional methods?",
+        "hint": "Consider parallelism, memory access patterns, and hardware architecture differences.",
+        "ideal_answer": "CPUs have fewer cores optimized for sequential tasks, so recurrent methods may be more competitive. GPUs have many cores optimized for parallel tasks like convolutions, making convolutional methods faster. However, memory transfer overhead and kernel size can affect GPU efficiency. Thus, the best method depends on hardware and problem size."
+      }
+    ],
+    "3": [
+      {
+        "concept_question": "Why does adding a Frobenius norm regularization term (weight decay) to the reconstruction loss in self-supervised linear purification encourage non-trivial solutions different from the identity matrix?",
+        "hint": "Think about how regularization penalizes large weights and the trivial solution's norm.",
+        "ideal_answer": "The identity matrix perfectly reconstructs the data but has a large Frobenius norm. Regularization penalizes this norm, encouraging solutions that balance reconstruction accuracy with smaller weight magnitudes. This leads to solutions that suppress noise or less important components, achieving purification rather than trivial identity mapping."
+      },
+      {
+        "concept_question": "Explain how the singular values of the data matrix X influence the form of the optimal regularized linear encoder W in the purification problem.",
+        "hint": "Consider the role of singular values in the SVD and how ridge regression shrinks coefficients based on them.",
+        "ideal_answer": "The optimal W acts as a shrinkage operator on singular values, scaling each singular vector by σ_i^2 / (σ_i^2 + λ). Larger singular values are preserved more (less shrinkage), while smaller singular values are attenuated more. This selectively preserves dominant data directions and suppresses noise or less important components."
+      },
+      {
+        "concept_question": "How can you choose the regularization parameter λ to ensure that the learned purifier preserves certain principal components while attenuating others to a desired extent?",
+        "hint": "Relate λ to the ratio of singular values and the desired preservation/attenuation thresholds.",
+        "ideal_answer": "Since each singular value is scaled by σ_i^2 / (σ_i^2 + λ), to preserve at least 80% of a component, λ must be less than σ_i^2 / 0.25 - σ_i^2. To attenuate others below 50%, λ must be greater than σ_j^2. By comparing these bounds for critical singular values, λ can be chosen to satisfy both preservation and attenuation requirements."
+      }
+    ],
+    "4": [
+      {
+        "concept_question": "How does ridge regression provide a framework for understanding self-attention as a form of learned weighted averaging, and what is the role of the regularization parameter λ in this context?",
+        "hint": "Consider the analogy between keys/queries and training/test inputs in ridge regression, and how λ controls complexity.",
+        "ideal_answer": "Self-attention can be seen as ridge regression where keys are training inputs and queries are test inputs. The attention weights correspond to regression coefficients predicting values from keys. The regularization λ controls the trade-off between fitting the training data and smoothing the solution, preventing overfitting and allowing stable interpolation."
+      },
+      {
+        "concept_question": "Why is the Sherman-Morrison formula useful for implementing causal ridge self-attention efficiently, and what does it allow you to avoid computationally?",
+        "hint": "Think about matrix inversions and how rank-1 updates affect them incrementally.",
+        "ideal_answer": "The Sherman-Morrison formula allows updating the inverse of a matrix after a rank-1 update without recomputing the inverse from scratch. In causal ridge self-attention, this lets us update the inverse covariance matrix efficiently as new keys arrive, avoiding costly O(n^3) inversions at each step and reducing complexity to O(n d^2)."
+      },
+      {
+        "concept_question": "How can one interpret the attention weights in ridge-attention, and how do they differ from the softmax attention weights?",
+        "hint": "Consider the linear algebraic form of ridge regression predictions and the possibility of negative weights.",
+        "ideal_answer": "Ridge-attention weights correspond to coefficients in a linear combination of value vectors obtained by solving a regularized least squares problem. Unlike softmax weights, which are positive and sum to one, ridge-attention weights can be negative or not sum to one, reflecting a more flexible linear model that can subtract or amplify components."
+      }
+    ]
+  }
+}

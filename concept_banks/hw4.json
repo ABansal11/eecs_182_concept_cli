@@ -1,0 +1,116 @@
+{
+  "homework_id": "hw4",
+  "questions": {
+    "1": [
+      {
+        "concept_question": "Why does the Newton-Schulz iteration runtime depend primarily on matrix multiplication, and how does the shape of the matrix W influence the computational cost?",
+        "hint": "Consider the dimensions of W and the cost of multiplying matrices of different sizes.",
+        "ideal_answer": "The Newton-Schulz iteration involves matrix multiplications that dominate runtime because they scale polynomially with matrix dimensions. Specifically, multiplying a dout×din matrix by a din×dout matrix costs O(dout·din·dout). When dout ≫ din, the shape asymmetry can be exploited to reduce computation by using the Gram matrix WᵀW instead of WWᵀ, which is smaller. This reduces the cost from O(dout^2·din) to O(dout·din^2), making the iteration faster."
+      },
+      {
+        "concept_question": "How can rewriting the polynomial p(W) in terms of the Gram matrix WᵀW instead of WWᵀ lead to computational savings when dout ≫ din?",
+        "hint": "Think about the dimensions of WWᵀ versus WᵀW and which is cheaper to compute and multiply with W.",
+        "ideal_answer": "When dout ≫ din, WWᵀ is a large dout×dout matrix, while WᵀW is a smaller din×din matrix. Computing WᵀW is cheaper and multiplying it by W (dout×din) is less expensive than dealing with WWᵀ. By expressing p(W) in terms of WᵀW, we reduce the size of intermediate matrices, lowering computational cost and runtime per iteration."
+      }
+    ],
+    "2": [
+      {
+        "concept_question": "Why might initializing parameters from a standard normal distribution N(0,1) be preferable to Xavier initialization when training neural networks with low-precision (e.g., fp8) parameters?",
+        "hint": "Consider the representable range and resolution of fp8 and how initialization variance affects parameter representation.",
+        "ideal_answer": "Fp8 has very limited representable values (255 total), so initializing parameters with Xavier scaling (which reduces variance) might cause many values to quantize to zero or very few distinct levels, harming expressivity. Initializing from N(0,1) uses a larger variance, spreading values across the fp8 range and better utilizing the available discrete levels, which helps maintain numerical stability and gradient flow despite low precision."
+      },
+      {
+        "concept_question": "How does scaling activations by a constant scalar c help recover the benefits of Xavier initialization when parameters are initialized from N(0,1) in low-precision training?",
+        "hint": "Recall that Xavier initialization balances variance of activations; think about how scaling activations can adjust this balance.",
+        "ideal_answer": "Xavier initialization sets parameter variance to maintain activation variance across layers. If parameters are initialized with variance 1 (N(0,1)), activations can explode. Multiplying activations by a scalar c < 1 rescales the forward pass outputs to match the variance expected by Xavier initialization, preventing exploding activations and stabilizing training."
+      },
+      {
+        "concept_question": "Why is it important to control the spectral norm of the weight update ∆W to ensure that the update to activations ∆y = c ∆W x remains stable, and how does the RMS norm of x factor into this?",
+        "hint": "Consider how the spectral norm of ∆W bounds the maximum amplification of input vectors and how input norm affects output norm.",
+        "ideal_answer": "The spectral norm of ∆W controls the maximum stretching effect on any input vector. To ensure ∆y has RMS norm no larger than 1, the spectral norm of ∆W must be bounded inversely proportional to the input norm. Since x has RMS norm 1, bounding ∆W’s spectral norm directly limits the size of ∆y, preventing destabilizing large updates in activations."
+      }
+    ],
+    "3": [
+      {
+        "concept_question": "What is the significance of the convolution operation being defined as 'flip and drag' in signal processing, and why is this equivalent to correlation in CNNs despite the lack of flipping?",
+        "hint": "Think about how filter weights are learned and updated during training.",
+        "ideal_answer": "In signal processing, convolution flips the filter before sliding it over the input, but CNNs implement correlation without flipping. This works because filters are learned and updated during training, effectively adapting to the flipped version. Thus, the difference is absorbed in training, making convolution and correlation equivalent in practice in CNNs."
+      },
+      {
+        "concept_question": "How does shifting the input signal x(n) by N affect the output of convolution y(n), and which convolution property does this illustrate?",
+        "hint": "Consider the time-shift property of convolution and how shifting input relates to shifting output.",
+        "ideal_answer": "Shifting the input signal by N results in the output being shifted by the same amount N, demonstrating the time-invariance property of convolution. This means convolution commutes with shifts, so convolving a shifted input produces a correspondingly shifted output."
+      },
+      {
+        "concept_question": "In 2D convolution without padding and stride 1, how does the size of the output feature map relate to the input and filter sizes, and what effect do padding and stride have on this relationship?",
+        "hint": "Recall the formula for output dimensions in convolution layers with padding and stride.",
+        "ideal_answer": "Without padding and stride 1, the output size is (input_size - filter_size + 1) in each dimension. Padding adds pixels around the input, effectively increasing input size and thus output size, while stride controls the step size of the filter sliding, reducing output size when stride > 1. Together, padding and stride determine the spatial resolution of the output."
+      }
+    ],
+    "4": [
+      {
+        "concept_question": "How do the architectural hyperparameters of a convolutional layer (filter size, padding, stride, number of filters) determine both the number of parameters and the output feature shape?",
+        "hint": "Consider how each filter is parameterized and how convolution output dimensions are computed.",
+        "ideal_answer": "Each filter has size K×K×C parameters plus one bias, so total parameters are F×(K×K×C + 1). The output spatial dimensions depend on input size W×H, padding P, and stride S, computed as floor((W - K + 2P)/S + 1) by floor((H - K + 2P)/S + 1). The output depth equals the number of filters F, so output shape is (output_width)×(output_height)×F."
+      },
+      {
+        "concept_question": "What is the receptive field of the last output in a CNN with L successive convolutional layers of filter size K and stride 1, and why does it grow with the number of layers?",
+        "hint": "Think about how each convolution layer expands the area of input influencing a single output unit.",
+        "ideal_answer": "The receptive field grows linearly with layers: it equals K + (L - 1)×(K - 1). Each layer's convolution covers K×K input units, and stacking layers expands the receptive field by K - 1 pixels per layer beyond the first. This means deeper layers aggregate information from larger input regions."
+      },
+      {
+        "concept_question": "Why does downsampling (e.g., pooling with stride 2) increase the receptive field, and how does reducing output resolution reduce computational cost in CNNs?",
+        "hint": "Consider how pooling aggregates spatial information and affects subsequent layers' input sizes.",
+        "ideal_answer": "Downsampling reduces spatial resolution, so each output unit corresponds to a larger input area, increasing the receptive field. Reducing resolution decreases the number of spatial locations to process in subsequent layers, lowering computation and memory usage, which makes the network more efficient."
+      }
+    ],
+    "5": [
+      {
+        "concept_question": "How do blurring and edge detection filters operate differently on images, and what fundamental image properties do they emphasize or suppress?",
+        "hint": "Think about frequency components and local intensity variations in images.",
+        "ideal_answer": "Blurring filters smooth images by averaging pixel values, suppressing high-frequency components and noise. Edge detection filters highlight regions with rapid intensity changes by emphasizing high-frequency components, thus detecting boundaries and edges while suppressing uniform regions."
+      }
+    ],
+    "6": [
+      {
+        "concept_question": "What patterns typically emerge in learned CNN filters when training on small datasets, and why might these patterns differ from untrained or hand-designed edge detectors?",
+        "hint": "Consider overfitting and the role of learned features adapting to specific data.",
+        "ideal_answer": "On small datasets, learned filters often overfit, capturing dataset-specific noise or patterns rather than general edges, leading to less smooth or interpretable filters compared to untrained or edge detector kernels. This reflects the model memorizing training data rather than learning generalizable features."
+      },
+      {
+        "concept_question": "Why might freezing a convolutional layer initialized with edge detectors lead to worse performance than random initialization in high-data regimes?",
+        "hint": "Think about the flexibility of learned features versus fixed filters in adapting to complex data distributions.",
+        "ideal_answer": "Freezing edge detector filters restricts the model to fixed features that may not capture complex or dataset-specific patterns, limiting learning capacity. Random initialization allows filters to adapt and specialize, leading to better performance when sufficient data is available."
+      },
+      {
+        "concept_question": "How does increasing kernel size in a CNN affect validation accuracy and the nature of learned kernels, and why might this sometimes degrade performance?",
+        "hint": "Consider the trade-off between receptive field size and the number of parameters or overfitting risk.",
+        "ideal_answer": "Increasing kernel size enlarges the receptive field, potentially capturing broader context but also increasing parameters and risk of overfitting. Larger kernels may learn less localized features and can degrade performance if the model overfits or if the data does not benefit from larger context."
+      }
+    ],
+    "7": [
+      {
+        "concept_question": "How does spatial weight sharing in convolutional layers affect the variance of the gradient with respect to image size, and why does this matter for training stability?",
+        "hint": "Consider how repeated application of the same filter weights across spatial locations influences gradient accumulation.",
+        "ideal_answer": "Spatial weight sharing causes gradients to accumulate over many spatial locations, increasing variance proportionally with image size. This means that as images get larger, the gradient magnitude can grow, potentially destabilizing training unless learning rates or normalization are adjusted accordingly."
+      },
+      {
+        "concept_question": "Why does max pooling propagate gradients only through the maximal input, while average pooling distributes gradients evenly, and what are the implications for gradient flow and feature learning?",
+        "hint": "Think about how the pooling operation selects or averages inputs during the forward pass and how this affects backward gradients.",
+        "ideal_answer": "Max pooling routes gradients solely through the input that had the maximum value, creating sparse gradient flow which can focus learning on strongest features but may cause gradient sparsity. Average pooling distributes gradients evenly, promoting smoother gradient flow and more uniform feature updates, which can be beneficial for generalization."
+      },
+      {
+        "concept_question": "What are the practical advantages and disadvantages of max pooling versus average pooling in CNN architectures from the perspective of inductive bias and feature robustness?",
+        "hint": "Consider invariance, sparsity, and sensitivity to noise.",
+        "ideal_answer": "Max pooling introduces invariance to small translations and emphasizes strongest features, aiding robustness but potentially ignoring subtle patterns. Average pooling preserves more information by smoothing features, which can help in capturing overall context but may be less robust to noise. Choice depends on task requirements and desired model behavior."
+      }
+    ],
+    "8": [
+      {
+        "concept_question": "Why is it important to acknowledge sources and collaborators in academic work, and how does this practice contribute to learning and research integrity?",
+        "hint": "Think about the role of credit, transparency, and ethical standards in academia.",
+        "ideal_answer": "Acknowledging sources and collaborators ensures proper credit is given, promotes transparency, and upholds ethical standards. It fosters trust, encourages collaboration, and helps avoid plagiarism, contributing to a healthy academic environment and personal integrity."
+      }
+    ]
+  }
+}

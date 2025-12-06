@@ -1,0 +1,119 @@
+{
+  "homework_id": "hw12",
+  "questions": {
+    "1": [
+      {
+        "concept_question": "Why is initializing the embedding weights with a standard deviation of 1 problematic in Transformer models with large d_model?",
+        "hint": "Consider how the scale of embeddings affects the variance of outputs and gradients in deep networks.",
+        "ideal_answer": "Initializing embedding weights with a standard deviation of 1 can lead to excessively large values in the embeddings when d_model is large, causing instability in training due to exploding activations or gradients. Proper initialization scales the weights inversely with the square root of the embedding dimension to maintain stable variance throughout the network layers."
+      },
+      {
+        "concept_question": "What is the effect of sharing the lm_head weights with the embedding weights in a Transformer model, and how does improper initialization impact this sharing?",
+        "hint": "Think about how weight sharing constrains the parameters and the importance of consistent scaling.",
+        "ideal_answer": "Sharing lm_head weights with embedding weights ties the output projection to the input embeddings, reducing parameters and enforcing consistency. If the embedding weights are improperly initialized (e.g., with too large variance), the lm_head will inherit these large values, leading to poor output logits and degraded training performance."
+      },
+      {
+        "concept_question": "How does scaling the initialization of the embedding weights by 1/sqrt(d_model) help stabilize training in Transformer models?",
+        "hint": "Recall the principles of variance preservation in deep networks during forward and backward passes.",
+        "ideal_answer": "Scaling the initialization by 1/sqrt(d_model) ensures that the variance of the embeddings remains approximately constant regardless of the embedding dimension size. This prevents activations from growing too large or too small as they propagate through layers, promoting stable gradients and effective training."
+      }
+    ],
+    "2": [
+      {
+        "concept_question": "Why is KL divergence asymmetric, and how can this asymmetry lead to one direction being finite while the reverse is infinite for certain distributions?",
+        "hint": "Consider the support of the distributions and where one distribution assigns zero probability.",
+        "ideal_answer": "KL divergence is asymmetric because it measures the expectation of the log ratio of probabilities with respect to the first distribution. If Q assigns zero probability to regions where P has positive probability, DKL(P||Q) becomes infinite, while DKL(Q||P) may remain finite if P's support covers Q's. This difference arises from the direction of the expectation and the domains where probabilities vanish."
+      },
+      {
+        "concept_question": "How does minimizing forward KL (DKL(P||Q)) versus reverse KL (DKL(Q||P)) affect the shape of the approximating distribution Q when fitting a target distribution P?",
+        "hint": "Think about how each KL direction penalizes different types of mismatches between P and Q.",
+        "ideal_answer": "Minimizing forward KL encourages Q to cover all modes of P, often leading to 'mean-seeking' behavior that spreads Q to cover P's support. Minimizing reverse KL encourages Q to focus on the modes of P with high density, often leading to mode-seeking behavior where Q concentrates on one mode and ignores others. This leads to qualitatively different approximations."
+      },
+      {
+        "concept_question": "In the context of variational inference, why might one prefer minimizing reverse KL over forward KL, or vice versa?",
+        "hint": "Consider the trade-offs between covering all modes and focusing on the most probable modes.",
+        "ideal_answer": "Minimizing forward KL tends to produce approximations that cover the entire support of P, which is useful when capturing all modes is important. Minimizing reverse KL often yields approximations that concentrate on a single mode, which can be computationally simpler but may miss some modes. The choice depends on the application and whether mode coverage or mode concentration is preferred."
+      }
+    ],
+    "3": [
+      {
+        "concept_question": "Why does the reparameterization trick enable gradient-based optimization of stochastic latent variables in models like the Variational Information Bottleneck?",
+        "hint": "Think about how random sampling interacts with backpropagation and how reparameterization changes this.",
+        "ideal_answer": "The reparameterization trick expresses a stochastic variable as a deterministic function of parameters and independent noise, allowing gradients to flow through the deterministic part during backpropagation. This enables efficient gradient-based optimization despite the presence of randomness in sampling latent variables."
+      },
+      {
+        "concept_question": "In the VIB loss, why does the KL divergence term act as a regularizer on the latent representation Z, and what is the effect of increasing the regularization strength β?",
+        "hint": "Consider what happens to the latent distribution as you increase the penalty for deviating from the prior.",
+        "ideal_answer": "The KL divergence term encourages the learned latent distribution to stay close to the prior, limiting the amount of information Z can carry about X. Increasing β strengthens this constraint, leading to more compressed representations that may generalize better but can reduce task-specific information, potentially increasing validation error if over-regularized."
+      },
+      {
+        "concept_question": "How does the choice of β in the VIB affect the geometry of the latent space embeddings and the separability of classes?",
+        "hint": "Think about the trade-off between compression and preserving discriminative information.",
+        "ideal_answer": "A small β allows the latent space to encode detailed class information, resulting in well-separated clusters but potentially overfitting. A large β forces the latent space to be close to the prior, causing embeddings to cluster near zero and overlap, reducing class separability. An intermediate β balances compression and discriminability, yielding a useful latent representation."
+      }
+    ],
+    "4": [
+      {
+        "concept_question": "Why is the Evidence Lower Bound (ELBO) used as an objective in Variational Autoencoders instead of directly maximizing the data likelihood?",
+        "hint": "Consider the computational tractability of the marginal likelihood and the role of variational approximations.",
+        "ideal_answer": "The marginal likelihood involves integrating over latent variables, which is generally intractable. ELBO provides a tractable lower bound that can be optimized instead, using a variational posterior to approximate the true posterior, enabling efficient training of VAEs via gradient methods."
+      },
+      {
+        "concept_question": "How does the KL divergence term in the ELBO influence the learned latent distribution qϕ(z|x) in a VAE?",
+        "hint": "Think about the relationship between the approximate posterior and the prior distribution.",
+        "ideal_answer": "The KL divergence term regularizes qϕ(z|x) to be close to the prior p(z), preventing the latent space from overfitting to individual data points and encouraging smoothness and generalization. It balances reconstruction quality with latent space structure."
+      },
+      {
+        "concept_question": "What is the role of Monte Carlo sampling in estimating the reconstruction term of the ELBO during VAE training?",
+        "hint": "Consider why exact computation is intractable and how sampling helps approximate expectations.",
+        "ideal_answer": "Exact computation of the expected log-likelihood under qϕ(z|x) is intractable, so Monte Carlo sampling draws samples from qϕ(z|x) to approximate this expectation. This stochastic estimate allows gradient-based optimization of the ELBO despite the integral over latent variables."
+      }
+    ],
+    "5": [
+      {
+        "concept_question": "In the simplified meta-learning setup with minimal-norm regression, how do the slow weights c influence the learned function and the role of the fast weights β̂?",
+        "hint": "Consider how scaling the features by c affects the regression solution and the function approximation.",
+        "ideal_answer": "The slow weights c scale the contribution of each feature basis function, effectively shaping the function space the learner can represent. The fast weights β̂ solve a minimal-norm regression problem given c, so c directs which features are favored or suppressed, enabling meta-learning to bias the learner towards relevant features for the task distribution."
+      },
+      {
+        "concept_question": "Why does the meta-learning process tend to drive the weights c corresponding to irrelevant features towards zero over iterations?",
+        "hint": "Think about how minimizing expected test error influences feature utilization.",
+        "ideal_answer": "Features not useful for predicting the task increase the norm of β̂ without improving accuracy, so gradient descent on the expected test error penalizes their associated c weights, pushing them towards zero. This effectively prunes irrelevant features, improving generalization and efficiency."
+      },
+      {
+        "concept_question": "How does having identical features (aliases) affect the minimal-norm regression solution and the interpretation of the learned weights in meta-learning?",
+        "hint": "Consider how redundancy in features impacts the norm minimization and weight distribution.",
+        "ideal_answer": "Identical features create redundancy, causing the minimal-norm solution to distribute weights inversely proportional to the squared feature weights c. This leads to ambiguity in the allocation of importance between aliases, and meta-learning must adjust c to resolve redundancy and favor meaningful features."
+      }
+    ],
+    "6": [
+      {
+        "concept_question": "Why is it important to cite sources and collaborators in homework assignments, especially in collaborative learning environments?",
+        "hint": "Consider academic integrity and the value of acknowledging contributions.",
+        "ideal_answer": "Citing sources and collaborators maintains academic integrity by giving credit for ideas and assistance, prevents plagiarism, and fosters a culture of honesty and respect. It also helps instructors understand how students learn and collaborate."
+      },
+      {
+        "concept_question": "How can reflecting on the time spent and resources used for homework benefit both students and instructors?",
+        "hint": "Think about feedback loops in course design and personal time management.",
+        "ideal_answer": "Reflecting on time and resources helps students manage their workload and identify effective study strategies. For instructors, it provides feedback to adjust homework difficulty, pacing, and resource recommendations to improve learning outcomes."
+      }
+    ],
+    "7": [
+      {
+        "concept_question": "Why is full fine-tuning of a large foundation model more prone to catastrophic forgetting compared to soft prompt tuning or low-rank adapters?",
+        "hint": "Consider the number of parameters updated and the risk of overwriting learned representations.",
+        "ideal_answer": "Full fine-tuning updates all model parameters, which can overwrite previously learned knowledge, leading to catastrophic forgetting. Soft prompt tuning and low-rank adapters update fewer parameters, preserving the base model's knowledge and reducing forgetting."
+      },
+      {
+        "concept_question": "How does the parameter count of soft prompt tuning scale with prompt length and embedding dimension, and why is it generally much smaller than full model fine-tuning?",
+        "hint": "Think about how many parameters are introduced per prompt token versus the entire model size.",
+        "ideal_answer": "Soft prompt tuning adds parameters proportional to prompt length times embedding dimension (e.g., 5 tokens × 5120 dims), which is orders of magnitude smaller than the billions of parameters in the full model. This makes it parameter-efficient and faster to train."
+      },
+      {
+        "concept_question": "What are the practical advantages of using REPTILE over MAML for meta-learning in large task families with abundant data?",
+        "hint": "Consider computational cost and gradient estimation complexity.",
+        "ideal_answer": "REPTILE approximates meta-gradients using the difference between post-update and initial parameters, avoiding costly second-order derivatives required by MAML. This makes REPTILE computationally cheaper and more scalable for large task families with abundant data."
+      }
+    ]
+  }
+}

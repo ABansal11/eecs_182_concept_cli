@@ -1,0 +1,89 @@
+{
+  "homework_id": "hw1",
+  "questions": {
+    "1": [
+      {
+        "concept_question": "Why does the stability of the gradient descent recurrence depend on the learning rate and the parameter σ, and how does this relate to the concept of the unit circle in discrete-time systems?",
+        "hint": "Consider how repeated multiplication by a scalar affects convergence and the role of the magnitude of that scalar relative to 1.",
+        "ideal_answer": "The stability depends on the magnitude of the factor multiplying the previous iterate in the recurrence relation. For convergence, this magnitude must be less than 1, which corresponds to the eigenvalue lying inside the unit circle in the complex plane. Since the factor depends on the learning rate η and σ, the learning rate must be chosen so that the product does not cause the iteration to diverge."
+      },
+      {
+        "concept_question": "In the vector problem with two parameters having very different σ values (σ_ℓ ≫ σ_s), why does the smaller σ limit the allowable learning rate, and what is the implication for convergence speed along each dimension?",
+        "hint": "Think about how the largest eigenvalue of the iteration matrix constrains the step size and how this affects different components of the vector.",
+        "ideal_answer": "The smaller σ corresponds to a smaller curvature direction, which requires a smaller learning rate to maintain stability. If the learning rate is too large, the iteration will diverge along this dimension. Consequently, the convergence speed is faster in the direction with larger σ and slower in the direction with smaller σ, limiting overall convergence speed."
+      },
+      {
+        "concept_question": "How does the singular value decomposition (SVD) connect the scalar and parallel scalar problem analysis to solving general least-squares problems using gradient descent?",
+        "hint": "Consider how SVD diagonalizes the problem and decouples the system into independent scalar problems.",
+        "ideal_answer": "SVD decomposes the matrix into orthogonal directions scaled by singular values, effectively transforming the general least-squares problem into parallel scalar problems along each singular vector. Each scalar problem behaves like the simple scalar case studied, with convergence properties determined by the associated singular value, allowing analysis of gradient descent stability and speed in the general case."
+      }
+    ],
+    "2": [
+      {
+        "concept_question": "Why is it useful to change coordinates to the min-norm solution w* and then to an orthonormal basis via SVD when analyzing SGD convergence in the interpolation setting?",
+        "hint": "Think about how coordinate transformations can simplify the structure of the problem and isolate the subspace where the solution lives.",
+        "ideal_answer": "Changing coordinates to w* centers the problem so that the residual corresponds to deviations from the solution. Applying SVD further decomposes the space into components aligned with the data's row space and its null space, simplifying the analysis by focusing on the square system where SGD acts and ignoring components that do not affect the solution."
+      },
+      {
+        "concept_question": "What role does the stochastic Lyapunov function play in proving exponential convergence of SGD, and why must it decrease in expectation at every iteration?",
+        "hint": "Consider the concept of a potential function that measures progress and how expectation relates to stochastic updates.",
+        "ideal_answer": "The stochastic Lyapunov function measures the expected error or energy in the system. Showing it decreases in expectation ensures that, on average, the algorithm makes progress toward the solution despite randomness. This guarantees exponential convergence in probability, as the function tends toward zero over iterations."
+      },
+      {
+        "concept_question": "How do the linear and quadratic terms in the Lyapunov function's evolution (terms A and B) influence the choice of learning rate η for SGD convergence?",
+        "hint": "Think about how the linear term drives convergence and the quadratic term can cause divergence if too large.",
+        "ideal_answer": "The linear term A contributes to contraction (decreasing the Lyapunov function), while the quadratic term B can potentially increase it. To ensure overall contraction, the learning rate η must be small enough so that the contraction from A dominates the expansion from B. This balance dictates the maximum stable learning rate for SGD."
+      }
+    ],
+    "3": [
+      {
+        "concept_question": "How does adding momentum modify the convergence behavior of gradient descent, particularly in terms of allowable learning rates and convergence speed?",
+        "hint": "Consider how momentum smooths gradient updates and affects the eigenvalues of the iteration matrix.",
+        "ideal_answer": "Momentum averages gradients over iterations, which can stabilize updates and allow for larger learning rates without causing divergence. This smoothing can accelerate convergence by effectively damping oscillations and improving conditioning, enabling faster progress compared to standard gradient descent."
+      },
+      {
+        "concept_question": "Why is the analysis of the 2×2 system matrix R_i important in understanding gradient descent with momentum, and what does the nature of its eigenvalues (real, repeated, complex) tell us about stability?",
+        "hint": "Recall that eigenvalues determine the behavior of linear dynamical systems and their position relative to the unit circle indicates stability.",
+        "ideal_answer": "The matrix R_i characterizes the coupled dynamics of the parameter and momentum updates along each singular vector. The eigenvalues' magnitude and type determine whether updates converge, oscillate, or diverge. Real eigenvalues correspond to monotonic convergence or divergence, repeated eigenvalues indicate critical damping, and complex eigenvalues lead to oscillatory behavior. Stability requires all eigenvalues to lie strictly inside the unit circle."
+      },
+      {
+        "concept_question": "How does the condition number (ratio of σ_max to σ_min) affect the optimal learning rate and convergence rate of gradient descent with and without momentum?",
+        "hint": "Think about how the condition number influences the spread of eigenvalues and the difficulty of optimization.",
+        "ideal_answer": "A large condition number implies a wide spread of singular values, causing slow convergence along directions with small σ. Without momentum, the optimal learning rate is limited by the largest and smallest singular values, leading to slow convergence. Momentum can improve this by allowing larger learning rates and accelerating convergence, especially when the condition number is large."
+      }
+    ],
+    "4": [
+      {
+        "concept_question": "What is the conceptual difference between L2 regularization added to the loss function and weight decay applied directly in the parameter update, and under what conditions are they equivalent?",
+        "hint": "Consider how each modifies the optimization objective or the update rule and the role of learning rate η and decay γ.",
+        "ideal_answer": "L2 regularization adds a penalty term to the loss, influencing the gradient, while weight decay directly scales the parameters during updates. They are equivalent when the weight decay factor γ is set proportional to the product of the learning rate η and regularization parameter λ, ensuring that the update with weight decay matches gradient descent on the regularized loss."
+      }
+    ],
+    "5": [
+      {
+        "concept_question": "How does adding Gaussian noise to input data during training translate into a regularization effect in the expected least squares objective?",
+        "hint": "Think about how expectation over noise affects the covariance of the input matrix and the resulting optimization problem.",
+        "ideal_answer": "Adding Gaussian noise to inputs increases the expected covariance matrix by adding a term proportional to the noise variance times the identity matrix. This effectively adds an L2 regularization term to the least squares problem, penalizing large weights and improving generalization."
+      },
+      {
+        "concept_question": "In the scalar gradient descent with noisy inputs, why does the expected learned weight converge to a value different from the noise-free optimal weight, and how does this relate to the noise variance and learning rate?",
+        "hint": "Consider the bias introduced by noise and how it affects the fixed point of the expected update.",
+        "ideal_answer": "The noise introduces an additional variance term that biases the gradient estimates, causing the expected weight to converge to a shrunk value compared to the noise-free optimum. This bias depends on the noise variance and learning rate, reflecting the implicit regularization effect of noise."
+      }
+    ],
+    "6": [
+      {
+        "concept_question": "How can the Tikhonov regularization problem be reformulated as an ordinary least squares problem with an augmented matrix and vector, and why is this reformulation useful?",
+        "hint": "Think about stacking the weighted residual and regularization terms into a single least squares problem.",
+        "ideal_answer": "By defining an augmented matrix C and vector d that combine the weighted data fitting term and the regularization term, the Tikhonov problem becomes a standard least squares problem min_x ||Cx - d||^2. This reformulation allows using efficient OLS solvers and provides a unified view of regularization."
+      }
+    ],
+    "7": [
+      {
+        "concept_question": "How does the joint normality of W and Y lead to the equivalence between the two forms of the Ridge Regression solution, and what role does the conditional expectation formula play?",
+        "hint": "Recall that the MAP estimate equals the conditional mean for jointly Gaussian variables and the formula for conditional expectation involves covariance matrices.",
+        "ideal_answer": "Since W and Y are jointly Gaussian, the MAP estimate of W given Y equals the conditional expectation E[W|Y=y], which is linear in y with coefficients given by the covariance matrices. Using the formula E[W|Y=y] = Σ_WY Σ_YY^{-1} y, and computing these covariances leads to the kernel ridge regression form, showing equivalence with the primal form."
+      }
+    ]
+  }
+}

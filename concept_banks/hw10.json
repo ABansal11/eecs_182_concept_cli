@@ -1,0 +1,82 @@
+{
+  "homework_id": "hw10",
+  "questions": {
+    "1": [
+      {
+        "concept_question": "Why does expressing the softmax attention similarity function as a Gaussian kernel help in approximating softmax attention, and what are the limitations of this approach?",
+        "hint": "Consider how the Gaussian kernel relates to the softmax similarity and the computational implications of using kernel feature maps.",
+        "ideal_answer": "Expressing softmax similarity as a Gaussian kernel allows leveraging kernel methods to approximate the exponential similarity with a positive definite kernel, enabling the use of feature maps to reduce computational complexity. However, the Gaussian kernel's feature map typically involves infinite-dimensional expansions or expensive Taylor series, making direct computation costly. Therefore, while theoretically sound, practical approximation requires techniques like random feature maps to reduce complexity."
+      },
+      {
+        "concept_question": "How do random Fourier features enable efficient approximation of the Gaussian kernel in the context of kernelized attention, and what trade-offs are involved?",
+        "hint": "Think about how random features approximate kernels and how this affects computational cost and approximation accuracy.",
+        "ideal_answer": "Random Fourier features approximate the Gaussian kernel by mapping inputs to a randomized finite-dimensional feature space where inner products approximate the kernel value. This reduces the complexity from exponential or infinite-dimensional expansions to linear in the number of random features, making kernelized attention more computationally feasible. The trade-off is between the number of random features (which affects accuracy) and computational cost; more features improve approximation but increase computation."
+      },
+      {
+        "concept_question": "In causal masking for autoregressive attention, how does restricting attention to previous positions affect the computation and complexity of kernelized attention?",
+        "hint": "Consider how the summations change when only previous tokens are attended to and how this impacts matrix multiplications.",
+        "ideal_answer": "Causal masking restricts attention so that each position only attends to itself and previous positions, changing the summations in the attention computation to cumulative sums up to position i. This allows reformulating the attention as incremental sums (Si and Zi), enabling efficient computation via prefix sums rather than full matrix multiplications over all positions. Consequently, the complexity reduces from quadratic to linear in sequence length, improving efficiency in autoregressive models."
+      }
+    ],
+    "2": [
+      {
+        "concept_question": "What are the conceptual differences between a hand-designed transformer attention head and a learned transformer attention head when selecting by content?",
+        "hint": "Reflect on how learned parameters adapt versus fixed, human-crafted attention patterns.",
+        "ideal_answer": "A hand-designed transformer attention head uses fixed, predefined weights to select content based on explicit rules, while a learned head adapts its parameters through training to optimize performance on data. The learned head can discover complex, data-driven attention patterns, whereas the hand-designed head reflects human intuition and may lack flexibility. Differences arise in parameter values, adaptability, and potentially in representational capacity."
+      },
+      {
+        "concept_question": "How does designing a transformer that selects by position differ conceptually from one that selects by content, and what implications does this have for the model's variables?",
+        "hint": "Consider the nature of positional information versus content-based similarity in attention mechanisms.",
+        "ideal_answer": "Selecting by position focuses attention on fixed positions in the sequence, relying on positional encodings and fixed attention patterns, whereas selecting by content depends on learned similarity between token embeddings. Consequently, variables in position-based attention emphasize positional embeddings and fixed masks, while content-based attention variables adapt query and key projections to capture semantic relationships. This affects the flexibility and generalization of the model."
+      }
+    ],
+    "3": [
+      {
+        "concept_question": "Why is the Transformer architecture particularly well-suited for sequence-to-sequence tasks like document summarization compared to traditional RNNs?",
+        "hint": "Think about how attention mechanisms handle long-range dependencies and parallelization.",
+        "ideal_answer": "Transformers use self-attention mechanisms that directly model dependencies between all tokens regardless of their distance, enabling better capture of long-range context than RNNs, which process sequentially and may suffer from vanishing gradients. Additionally, Transformers allow parallel computation over sequences, speeding up training and inference, which is beneficial for large documents in summarization tasks."
+      }
+    ],
+    "4": [
+      {
+        "concept_question": "What factors contribute to the varying difficulty of examples within the same dataset for deep learning models?",
+        "hint": "Consider aspects like feature complexity, noise, and class overlap.",
+        "ideal_answer": "Example difficulty arises from intrinsic properties such as ambiguous or noisy inputs, overlapping class features, rare or outlier patterns, and complexity of the input features. Easier examples tend to have clear, distinctive features that align well with learned representations, while harder examples may be ambiguous, noisy, or atypical, making them challenging for the model to classify correctly."
+      },
+      {
+        "concept_question": "Why is it important to train a ResNet model to convergence before analyzing example difficulty using layer-wise KNN classifiers?",
+        "hint": "Think about the stability and meaningfulness of learned representations at each layer.",
+        "ideal_answer": "Training to convergence ensures that the model has learned stable and meaningful feature representations at each layer. Without convergence, intermediate features may be noisy or uninformative, making the analysis of example difficulty unreliable. Converged models provide consistent embeddings that reflect the model's learned understanding, enabling accurate difficulty assessment."
+      },
+      {
+        "concept_question": "How do early exit mechanisms leverage example difficulty to improve inference efficiency, and what trade-offs do they introduce?",
+        "hint": "Consider how early exits allow variable computation per example and its impact on accuracy and speed.",
+        "ideal_answer": "Early exit mechanisms allow the model to stop inference at earlier layers for easy examples, reducing computation and speeding up inference. Harder examples proceed deeper into the network for more refined processing. This adaptive computation improves efficiency but may introduce trade-offs in accuracy if early exits are too aggressive or misclassify difficult examples prematurely."
+      }
+    ],
+    "5": [
+      {
+        "concept_question": "How does the triplet loss function used in FaceNet differ fundamentally from typical supervised classification losses, and what advantage does this provide for face recognition?",
+        "hint": "Focus on the objective of triplet loss in terms of relative distances rather than absolute class labels.",
+        "ideal_answer": "Triplet loss optimizes relative distances by ensuring that an anchor image is closer to positive examples (same identity) than to negative examples (different identities) by a margin, rather than predicting explicit class labels. This encourages learning an embedding space where faces cluster by identity, enabling better generalization to unseen identities and more flexible similarity comparisons than classification losses."
+      },
+      {
+        "concept_question": "What challenges arise from generating all possible triplets in training with triplet loss, and how do the authors address these challenges?",
+        "hint": "Consider the combinatorial explosion of triplets and the concept of hard or semi-hard negatives.",
+        "ideal_answer": "Generating all triplets is computationally infeasible due to the combinatorial number of possible triplets. The authors address this by mining semi-hard negatives—triplets where the negative is harder than easy negatives but still violates the margin—focusing training on informative examples that improve convergence and embedding quality without exhaustively enumerating all triplets."
+      },
+      {
+        "concept_question": "What are semi-hard negatives in the context of triplet loss, and why are they important for effective training?",
+        "hint": "Think about the difficulty level of negatives and their impact on gradient updates.",
+        "ideal_answer": "Semi-hard negatives are negative examples that are closer to the anchor than the positive example but still outside the margin, making them challenging but not impossible to distinguish. They provide meaningful gradient signals that drive the model to improve the embedding space, avoiding trivial or overly difficult negatives that may hinder learning."
+      }
+    ],
+    "6": [
+      {
+        "concept_question": "Why is it important to document sources, collaborators, and time spent when completing homework assignments in machine learning courses?",
+        "hint": "Consider academic integrity, reproducibility, and workload assessment.",
+        "ideal_answer": "Documenting sources and collaborators ensures academic integrity by giving credit and avoiding plagiarism. It also helps instructors understand how students learn and collaborate, informing course improvements. Reporting time spent aids in assessing workload fairness and adjusting future assignments to optimize learning and manage student effort."
+      }
+    ]
+  }
+}

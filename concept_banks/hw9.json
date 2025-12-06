@@ -1,0 +1,82 @@
+{
+  "homework_id": "hw9",
+  "questions": {
+    "1": [
+      {
+        "concept_question": "Why is scaling the dot product in attention mechanisms necessary when dealing with high-dimensional query and key vectors?",
+        "hint": "Consider how the magnitude and variance of the dot product change as the dimension increases.",
+        "ideal_answer": "As the dimension d increases, the dot product of two random vectors tends to have larger variance, which can cause the softmax function to produce very small gradients and saturate. Scaling the dot product by 1/√d normalizes the variance, keeping the values in a range where softmax gradients are stable, thus improving training dynamics."
+      },
+      {
+        "concept_question": "How does the assumption that query and key vectors are drawn from a normal distribution with zero mean and unit variance simplify the analysis of attention scaling?",
+        "hint": "Think about the expected value and variance of the dot product under these assumptions.",
+        "ideal_answer": "With zero mean and unit variance, the expected dot product is zero and its variance depends linearly on the dimension d. This allows us to analytically determine the scaling factor s to normalize the variance to 1, which justifies the common practice of scaling by 1/√d in scaled dot-product attention."
+      }
+    ],
+    "2": [
+      {
+        "concept_question": "What are the implications of replacing softmax attention with argmax attention in terms of model training and gradient flow?",
+        "hint": "Consider how differentiability and gradient-based optimization are affected.",
+        "ideal_answer": "Argmax attention is not differentiable, so gradients cannot flow through the argmax operation during backpropagation. This prevents the model from learning to improve queries and keys via gradient descent, making training ineffective or impossible for models relying on argmax attention."
+      },
+      {
+        "concept_question": "How does the use of softmax attention enable the model to attend to multiple keys simultaneously, and why is this beneficial compared to argmax attention?",
+        "hint": "Think about the distribution of attention weights and their effect on information aggregation.",
+        "ideal_answer": "Softmax attention produces a probability distribution over all keys, allowing the model to attend to multiple relevant keys simultaneously with varying degrees of importance. This smooth weighting enables richer and more nuanced information aggregation, improving representational capacity and learning, unlike argmax which selects only a single key."
+      }
+    ],
+    "3": [
+      {
+        "concept_question": "Why is it important to split and combine heads correctly in multi-head attention, and what role does the dimension d_k play in this process?",
+        "hint": "Consider how the model processes multiple attention heads in parallel and how dimensions are managed.",
+        "ideal_answer": "Splitting heads divides the model's embedding dimension d_model into multiple smaller dimensions d_k for each head, allowing parallel attention computations that capture different aspects of the input. Combining heads restores the original dimension by concatenating these smaller representations. Correct handling of d_k ensures consistent dimensions and effective multi-head attention."
+      },
+      {
+        "concept_question": "What are the consequences of increasing the output dimension of the value projection (W_v) in multi-head attention without adjusting other parts of the model?",
+        "hint": "Think about residual connections and dimension matching in transformer blocks.",
+        "ideal_answer": "Increasing the value vector dimension changes the shape of the attention output, which may no longer match the input dimension needed for residual connections. Without adjusting the output projection or residual connections accordingly, this mismatch can cause errors or degrade model performance, as residual connections require matching dimensions for element-wise addition."
+      }
+    ],
+    "4": [
+      {
+        "concept_question": "How does multi-query attention (MQA) reduce memory access complexity compared to standard multi-head attention during incremental decoding?",
+        "hint": "Consider the sharing of keys and values across heads in MQA.",
+        "ideal_answer": "In MQA, all heads share the same keys and values, so the cached keys and values are stored only once rather than per head. This sharing reduces memory access from O(bhn) to O(bn), lowering memory bandwidth requirements and improving efficiency during incremental decoding."
+      },
+      {
+        "concept_question": "Why does the computational complexity of multi-head attention depend on both the embedding dimension and the cache length n, and how does this influence performance for long sequences?",
+        "hint": "Think about the cost of projections versus attention score computations with cached tokens.",
+        "ideal_answer": "Computational complexity includes O(bd^2) for projections (query, key, value, output) and O(bhn) for attention score computations with cached tokens. For short sequences, projection cost dominates; for long sequences, the cost of computing attention with many cached tokens dominates, potentially slowing decoding and increasing memory usage."
+      }
+    ],
+    "5": [
+      {
+        "concept_question": "How do attention patterns evolve across layers in GPT and BERT models, and what does this reveal about their different architectures?",
+        "hint": "Consider the directional nature of attention and how tokens attend to each other in each model type.",
+        "ideal_answer": "In GPT, attention is uni-directional (causal), so tokens attend only to previous tokens, and patterns evolve to capture context progressively. In BERT, attention is bi-directional, allowing tokens to attend to all positions, leading to more global and symmetric attention patterns. These differences reflect GPT's autoregressive design versus BERT's masked language modeling."
+      },
+      {
+        "concept_question": "Why might different attention heads in BERT learn to focus on distinct features or token types, and how does this contribute to the model's overall performance?",
+        "hint": "Think about the role of multi-head attention in capturing diverse aspects of input sequences.",
+        "ideal_answer": "Different attention heads can specialize to capture various linguistic or semantic features, such as syntax, coreference, or phrase structure. This diversity allows BERT to build richer and more comprehensive representations by integrating multiple perspectives, enhancing its ability to understand complex language patterns."
+      }
+    ],
+    "6": [
+      {
+        "concept_question": "What properties must a similarity function sim(q, k) satisfy to ensure that the attention output remains finite and well-defined?",
+        "hint": "Consider the denominator in the attention equation and the need to avoid division by zero.",
+        "ideal_answer": "The similarity function must be positive and produce non-zero sums over keys for each query to prevent division by zero. Additionally, it should be bounded or produce finite values to ensure the weighted sum in attention is finite and stable."
+      },
+      {
+        "concept_question": "How can kernel functions and their associated feature maps be used to linearize attention mechanisms, and what benefits does this offer over traditional softmax attention?",
+        "hint": "Think about rewriting attention as inner products in a transformed feature space.",
+        "ideal_answer": "Kernel functions can be expressed as inner products in a high-dimensional feature space via feature maps ϕ(·). By representing attention similarity as ϕ(q)^Tϕ(k), attention can be computed using associative matrix multiplications that reduce complexity from quadratic to linear in sequence length. This linearization improves scalability for long sequences while retaining expressive power."
+      },
+      {
+        "concept_question": "Why does the standard softmax attention have O(N^2) time and space complexity with respect to sequence length N, and how does this impact processing long sequences?",
+        "hint": "Consider the need to compute and store all pairwise similarity scores between queries and keys.",
+        "ideal_answer": "Softmax attention requires computing the similarity between every pair of queries and keys, resulting in an N×N matrix of scores, leading to O(N^2) time and space complexity. This quadratic scaling limits feasibility for long sequences due to high memory and computational demands."
+      }
+    ]
+  }
+}
